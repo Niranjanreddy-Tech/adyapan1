@@ -189,8 +189,8 @@ const Footer = () => {
               {/* Phone */}
               <li>
                 <a
-                  href="tel:9959015407, 9177702401,8523082115"
-                  aria-label="Call us at 9959015407, 9177702401,8523082115"
+                  href="tel:+919959015407"
+                  aria-label="Call us at +91 9959015407"
                   className="flex items-center gap-3 group min-h-[44px]"
                 >
                   <div
@@ -206,7 +206,53 @@ const Footer = () => {
                     </svg>
                   </div>
                   <span className="text-gray-300 text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium">
-                    +91 81791 24566
+                    +91 9959015407
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+919177702401"
+                  aria-label="Call us at +91 9177702401"
+                  className="flex items-center gap-3 group min-h-[44px]"
+                >
+                  <div
+                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    style={{
+                      background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
+                      border: '1px solid rgba(249,115,22,0.3)',
+                    }}
+                    aria-hidden="true"
+                  >
+                    <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
+                  <span className="text-gray-300 text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium">
+                    +91 9177702401
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+918523082115"
+                  aria-label="Call us at +91 8523082115"
+                  className="flex items-center gap-3 group min-h-[44px]"
+                >
+                  <div
+                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    style={{
+                      background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
+                      border: '1px solid rgba(249,115,22,0.3)',
+                    }}
+                    aria-hidden="true"
+                  >
+                    <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
+                  <span className="text-gray-300 text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium">
+                    +91 8523082115
                   </span>
                 </a>
               </li>
@@ -214,8 +260,8 @@ const Footer = () => {
               {/* Email */}
               <li>
                 <a
-                  href="mailto:operations@adyapan.comm"
-                  aria-label="Email us at operations@adyapan.comm"
+                  href="mailto:operations@adyapan.com"
+                  aria-label="Email us at operations@adyapan.com"
                   className="flex items-center gap-3 group min-h-[44px]"
                 >
                   <div
@@ -231,7 +277,7 @@ const Footer = () => {
                     </svg>
                   </div>
                   <span className="text-gray-300 text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium break-all">
-                    operations@adyapan.comm
+                    operations@adyapan.com
                   </span>
                 </a>
               </li>
