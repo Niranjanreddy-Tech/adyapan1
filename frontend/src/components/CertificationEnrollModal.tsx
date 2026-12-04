@@ -291,12 +291,28 @@ export default function CertificationEnrollModal({
                       </motion.button>
 
                       <motion.a
-                        href="tel:+919959015407, 9177702401,8523082115"
+                        href="tel:+919959015407"
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         className="flex-1 py-3.5 rounded-xl font-semibold text-gray-700 text-sm flex items-center justify-center gap-2 border-2 border-gray-200 hover:border-gray-300 bg-white transition-all"
                       >
-                        <Phone className="w-4 h-4" /> Talk to Counselor
+                        <Phone className="w-4 h-4" /> +91 9959015407
+                      </motion.a>
+                      <motion.a
+                        href="tel:+919177702401"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="flex-1 py-3.5 rounded-xl font-semibold text-gray-700 text-sm flex items-center justify-center gap-2 border-2 border-gray-200 hover:border-gray-300 bg-white transition-all"
+                      >
+                        <Phone className="w-4 h-4" /> +91 9177702401
+                      </motion.a>
+                      <motion.a
+                        href="tel:+918523082115"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="flex-1 py-3.5 rounded-xl font-semibold text-gray-700 text-sm flex items-center justify-center gap-2 border-2 border-gray-200 hover:border-gray-300 bg-white transition-all"
+                      >
+                        <Phone className="w-4 h-4" /> +91 8523082115
                       </motion.a>
                     </div>
 

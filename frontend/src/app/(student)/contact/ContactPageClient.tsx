@@ -73,7 +73,9 @@ const SERVICE_ICONS: Record<string, React.ElementType> = {
 };
 
 const CONTACT_INFO = [
-  { icon: Phone, label: 'Direct Line', value: '+91 9959015407', href: 'tel:+919959015407, 9177702401,8523082115' },
+  { icon: Phone, label: 'Direct Line', value: '+91 9959015407', href: 'tel:+919959015407' },
+  { icon: Phone, label: 'Direct Line', value: '+91 9177702401', href: 'tel:+919177702401' },
+  { icon: Phone, label: 'Direct Line', value: '+91 8523082115', href: 'tel:+918523082115' },
   { icon: Mail, label: 'Email Desk', value: 'operations@adyapan.com', href: 'mailto:operations@adyapan.com' },
   { icon: Clock, label: 'Working Hours', value: 'Mon - Sat, 11 AM - 8 PM', href: null },
   { icon: MapPin, label: 'HQ Hub', value: 'Toli Chowki, Hyderabad', href: '#offices' },
@@ -282,7 +284,7 @@ export default function ContactPageClient() {
             <div className="space-y-3 pt-2">
               <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Direct Contact Channels</p>
               <div className="grid sm:grid-cols-2 gap-3">
-                {CONTACT_INFO.slice(0, 2).map((item, idx) => {
+                {CONTACT_INFO.slice(0, 4).map((item, idx) => {
                   const Icon = item.icon;
                   return (
                     <a

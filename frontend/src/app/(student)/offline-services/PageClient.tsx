@@ -44,8 +44,8 @@ import { isValidEmail, EMAIL_FORMAT_MESSAGE } from '@/lib/email-format';
 import { isValidName, NAME_FORMAT_MESSAGE } from '@/lib/name-format';
 
 /* â"€â"€ Counselor contact details â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€ */
-const COUNSELOR_PHONE = '9959015407, 9177702401,8523082115';
-const COUNSELOR_WA    = `https://wa.me/91${COUNSELOR_PHONE}?text=${encodeURIComponent('Hi Adyapan Team, I want to know about offline internship')}`;
+const COUNSELOR_PHONES = ['9959015407', '9177702401', '8523082115'];
+const COUNSELOR_WA    = `https://wa.me/919959015407?text=${encodeURIComponent('Hi Adyapan Team, I want to know about offline internship')}`;
 
 /* â"€â"€ Toast component â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€ */
 function Toast({
@@ -135,19 +135,26 @@ function CounselorModal({ onClose }: { onClose: () => void }) {
               <Phone className="h-5 w-5 flex-shrink-0 text-orange-500" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-orange-400">Counselor</p>
-                <p className="text-xl font-black text-[#111827]">{COUNSELOR_PHONE}</p>
+                <div className="flex flex-col gap-0.5">
+                  {COUNSELOR_PHONES.map((num) => (
+                    <p key={num} className="text-xl font-black text-[#111827]">{num}</p>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Action buttons */}
-            <div className="flex flex-col gap-3">
-              <a
-                href={`tel:${COUNSELOR_PHONE}`}
-                className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#ffa800] to-[#f97316] px-6 py-3.5 font-black text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
-              >
-                <Phone className="h-5 w-5" />
-                Call Now
-              </a>
+              <div className="flex flex-col gap-3">
+              {COUNSELOR_PHONES.map((num) => (
+                <a
+                  key={num}
+                  href={`tel:${num}`}
+                  className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#ffa800] to-[#f97316] px-6 py-3.5 font-black text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
+                >
+                  <Phone className="h-5 w-5" />
+                  Call {num}
+                </a>
+              ))}
               <a
                 href={COUNSELOR_WA}
                 target="_blank"

@@ -845,8 +845,14 @@ export default function FindEmployeePage() {
             {/* Contact */}
             <div className="mt-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
               <p className="mb-2 text-xs font-black uppercase tracking-wider text-gray-500">Need Help?</p>
-              <a href="tel:9959015407, 9177702401,8523082115" className="flex items-center gap-2 text-sm font-bold text-orange-500 hover:underline">
-                <Phone className="h-4 w-4" /> 9959015407, 9177702401,8523082115
+              <a href="tel:+919959015407" className="flex items-center gap-2 text-sm font-bold text-orange-500 hover:underline">
+                <Phone className="h-4 w-4" /> +91 9959015407
+              </a>
+              <a href="tel:+919177702401" className="flex items-center gap-2 text-sm font-bold text-orange-500 hover:underline">
+                <Phone className="h-4 w-4" /> +91 9177702401
+              </a>
+              <a href="tel:+918523082115" className="flex items-center gap-2 text-sm font-bold text-orange-500 hover:underline">
+                <Phone className="h-4 w-4" /> +91 8523082115
               </a>
               <a href="mailto:operations@adyapan.com" className="mt-1.5 flex items-center gap-2 text-xs text-gray-500 hover:text-orange-500 transition-colors">
                 <Mail className="h-3.5 w-3.5" /> operations@adyapan.com
