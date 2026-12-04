@@ -1,6 +1,6 @@
 /**
  * Adyapan Skills — Project Request Email Templates
- * Sender: operations@adyapan.comm
+ * Sender: operations@adyapan.com
  * Orange gradient header, card-based layout, consistent with emailTemplate.js
  */
 
@@ -131,7 +131,7 @@ function buildProjectSubmissionEmail(data) {
 
         <p style="margin:0 0 6px;font-size:14px;color:#374151;line-height:1.7;">
           Questions? Reply to this email or reach us at
-          <a href="mailto:operations@adyapan.comm" style="color:#ea580c;font-weight:600;">operations@adyapan.comm</a>.
+          <a href="mailto:operations@adyapan.com" style="color:#ea580c;font-weight:600;">operations@adyapan.com</a>.
         </p>
         <p style="margin:0 0 36px;font-size:14px;color:#374151;">
           Thank you for choosing Adyapan Skills! 🙏
@@ -159,7 +159,7 @@ Our team will review it within 24 hours.
 
 Track your project: https://adyapan.com/company/my-projects
 
-Questions? Email us at operations@adyapan.comm
+Questions? Email us at operations@adyapan.com
 
 — Adyapan Skills Team`;
 
@@ -230,7 +230,7 @@ function buildProjectAssignedEmail(data) {
 
         <p style="margin:0 0 36px;font-size:14px;color:#374151;line-height:1.7;">
           Questions? Email us at
-          <a href="mailto:operations@adyapan.comm" style="color:#ea580c;font-weight:600;">operations@adyapan.comm</a>.
+          <a href="mailto:operations@adyapan.com" style="color:#ea580c;font-weight:600;">operations@adyapan.com</a>.
         </p>
       </td>
     </tr>
@@ -315,7 +315,7 @@ function buildProjectCompletedEmail(data) {
         <p style="margin:0 0 36px;font-size:14px;color:#374151;line-height:1.7;">
           Thank you for trusting Adyapan Skills with your project! 🙏<br/>
           Questions? Email us at
-          <a href="mailto:operations@adyapan.comm" style="color:#ea580c;font-weight:600;">operations@adyapan.comm</a>.
+          <a href="mailto:operations@adyapan.com" style="color:#ea580c;font-weight:600;">operations@adyapan.com</a>.
         </p>
       </td>
     </tr>

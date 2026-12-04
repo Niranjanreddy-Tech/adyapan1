@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
     /* â"€â"€ Approval check â"€â"€ */
     if (!user.isApproved) {
       return NextResponse.json(
-        { error: 'Your organization account is not approved. Contact operations@adyapan.comm.' },
+        { error: 'Your organization account is not approved. Contact operations@adyapan.com.' },
         { status: 403 }
       );
     }
@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
     /* â"€â"€ Status check â"€â"€ */
     if (user.accountStatus === 'suspended') {
       return NextResponse.json(
-        { error: 'Your organization account has been suspended. Contact operations@adyapan.comm.' },
+        { error: 'Your organization account has been suspended. Contact operations@adyapan.com.' },
         { status: 403 }
       );
     }

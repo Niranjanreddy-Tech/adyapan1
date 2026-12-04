@@ -488,7 +488,7 @@ export default function VerifyCertificatePage() {
                       <ul className="text-gray-400 text-xs space-y-1.5 list-disc list-inside">
                         <li>Make sure there are no extra spaces or typos</li>
                         <li>IDs look like <span className="font-mono">ADYP-2026-K7HX3MQP</span></li>
-                        <li>Contact <a href="mailto:operations@adyapan.comm" className="text-[#ffa800] hover:underline">operations@adyapan.comm</a> if this is an error</li>
+                        <li>Contact <a href="mailto:operations@adyapan.com" className="text-[#ffa800] hover:underline">operations@adyapan.com</a> if this is an error</li>
                       </ul>
                       <button onClick={() => { setResult(null); setCertId(''); inputRef.current?.focus(); }}
                         className="w-full py-3 rounded-2xl bg-gray-100 text-gray-700 text-sm font-medium hover:bg-gray-200 transition-all">

@@ -534,7 +534,7 @@ function LMSAccessPanel({
             </div>
           </div>
           <a
-            href="mailto:operations@adyapan.comm"
+            href="mailto:operations@adyapan.com"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 text-xs font-extrabold transition-colors flex-shrink-0"
           >
             <LifeBuoy className="w-4 h-4" />
@@ -1180,10 +1180,10 @@ function StudentDashboardInner() {
                   <p className="text-xs text-gray-500 mt-1">Official ticket resolution within 4 working hours</p>
                 </div>
                 <a
-                  href="mailto:operations@adyapan.comm"
+                  href="mailto:operations@adyapan.com"
                   className="mt-5 w-full py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold text-center block transition-colors"
                 >
-                  operations@adyapan.comm
+                  operations@adyapan.com
                 </a>
               </div>
 

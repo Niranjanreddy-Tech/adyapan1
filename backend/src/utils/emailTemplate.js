@@ -1,6 +1,6 @@
 /**
  * Adyapan Skills — Payment Confirmation Email Template
- * Sender: operations@adyapan.comm
+ * Sender: operations@adyapan.com
  * Modern card-style HTML, mobile responsive, NO password sent
  */
 
@@ -284,7 +284,7 @@ function buildPaymentSuccessEmail(data) {
             <!-- Closing -->
             <p style="margin:0 0 6px;font-size:14px;color:#374151;line-height:1.7;">
               If you have any questions, reply to this email or reach us at
-              <a href="mailto:operations@adyapan.comm" style="color:#ea580c;font-weight:600;">operations@adyapan.comm</a>.
+              <a href="mailto:operations@adyapan.com" style="color:#ea580c;font-weight:600;">operations@adyapan.com</a>.
             </p>
             <p style="margin:0 0 36px;font-size:14px;color:#374151;">
               We're excited to have you on board. Let's build something great together! 💪
@@ -333,7 +333,7 @@ Receipt:
 
 Visit your dashboard: ${dashboardUrl}
 
-Questions? Email us at operations@adyapan.comm
+Questions? Email us at operations@adyapan.com
 
 — Adyapan Skills Team`;
 

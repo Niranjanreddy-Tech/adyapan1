@@ -65,7 +65,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
       batchName:             clean(body.batchName),
       mentorName:            clean(body.mentorName),
       counselorName:         clean(body.counselorName),
-      supportContact:        clean(body.supportContact) || 'operations@adyapan.comm',
+      supportContact:        clean(body.supportContact) || 'operations@adyapan.com',
       whatsappNumber:        clean(body.whatsappNumber) || clean((student as any).phone),
       certificationGuidance: clean(body.certificationGuidance),
       assignedBy:            auth.userId,

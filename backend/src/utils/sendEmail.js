@@ -9,7 +9,7 @@ function isSendGridConfigured() {
 
 /**
  * Send payment confirmation email via SendGrid
- * from: operations@adyapan.comm
+ * from: operations@adyapan.com
  *
  * @param {object} payload
  * @param {string} payload.name
@@ -26,7 +26,7 @@ async function sendPaymentConfirmationEmail(payload) {
   if (!isSendGridConfigured()) {
     console.warn('[Email] ⚠️  SendGrid not configured — skipping email.');
     console.warn('[Email]    Set SENDGRID_API_KEY=SG.xxxx in backend/.env');
-    console.warn('[Email]    Also verify sender domain: operations@adyapan.comm in SendGrid dashboard.');
+    console.warn('[Email]    Also verify sender domain: operations@adyapan.com in SendGrid dashboard.');
     return false;
   }
 
@@ -38,10 +38,10 @@ async function sendPaymentConfirmationEmail(payload) {
   const msg = {
     to:   payload.email,
     from: {
-      email: 'operations@adyapan.comm',
+      email: 'operations@adyapan.com',
       name:  'Adyapan Skills',
     },
-    replyTo: 'operations@adyapan.comm',
+    replyTo: 'operations@adyapan.com',
     subject: `✅ Payment Confirmed — ${payload.courseName} | Adyapan Skills`,
     html,
     text,
@@ -79,8 +79,8 @@ async function sendProjectEmail({ to, subject, html, text }) {
   try {
     await sgMail.send({
       to,
-      from: { email: 'operations@adyapan.comm', name: 'Adyapan Skills' },
-      replyTo: 'operations@adyapan.comm',
+      from: { email: 'operations@adyapan.com', name: 'Adyapan Skills' },
+      replyTo: 'operations@adyapan.com',
       subject,
       html,
       text,

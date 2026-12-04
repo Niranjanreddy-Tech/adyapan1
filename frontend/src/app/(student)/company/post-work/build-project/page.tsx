@@ -741,13 +741,13 @@ function Step4({
             } else {
               setPayError(
                 verifyData.error ||
-                'Payment received but verification failed. Please contact operations@adyapan.comm with your payment ID: ' +
+                'Payment received but verification failed. Please contact operations@adyapan.com with your payment ID: ' +
                 response.razorpay_payment_id
               );
             }
           } catch {
             setPayError(
-              'Payment received but we could not confirm it. Please contact operations@adyapan.comm with payment ID: ' +
+              'Payment received but we could not confirm it. Please contact operations@adyapan.com with payment ID: ' +
               response.razorpay_payment_id
             );
           } finally {
