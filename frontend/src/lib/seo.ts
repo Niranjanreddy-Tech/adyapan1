@@ -131,7 +131,7 @@ export function organizationSchema() {
     ],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+91-8179124566',
+      telephone: '+91-9959015407, 9177702401,8523082115',
       contactType: 'customer service',
       availableLanguage: ['English', 'Hindi'],
     },

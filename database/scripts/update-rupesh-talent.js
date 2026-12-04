@@ -135,7 +135,7 @@ async function run() {
       $or: [
         { email: 'rupeshrupak609@gmail.com' },
         { phone: '8292244709' },
-        { phone: '8179124566' },
+        { phone: '9959015407, 9177702401,8523082115' },
         { name: /Rupesh Kumar Rupak/i },
       ],
     },

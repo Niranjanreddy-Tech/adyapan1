@@ -44,7 +44,7 @@ import { isValidEmail, EMAIL_FORMAT_MESSAGE } from '@/lib/email-format';
 import { isValidName, NAME_FORMAT_MESSAGE } from '@/lib/name-format';
 
 /* â"€â"€ Counselor contact details â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€ */
-const COUNSELOR_PHONE = '8179124566';
+const COUNSELOR_PHONE = '9959015407, 9177702401,8523082115';
 const COUNSELOR_WA    = `https://wa.me/91${COUNSELOR_PHONE}?text=${encodeURIComponent('Hi Adyapan Team, I want to know about offline internship')}`;
 
 /* â"€â"€ Toast component â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€ */

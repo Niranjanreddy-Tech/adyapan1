@@ -55,7 +55,7 @@ export async function sendLMSAccessEmail(p: LMSAccessNotificationPayload): Promi
   }
 
   const providerLabel = titleCaseProvider(p.lmsProvider);
-  const support = clean(p.supportContact) || 'support@adyapan.com';
+  const support = clean(p.supportContact) || 'operations@adyapan.comm';
   const dashboardUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/dashboard/student`;
 
   const html = `<!doctype html>

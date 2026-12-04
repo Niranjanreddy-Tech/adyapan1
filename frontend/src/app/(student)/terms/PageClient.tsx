@@ -45,7 +45,7 @@ export default function TermsOfService() {
         'Registration Fee once paid is strictly non-refundable and non-transferable under any circumstances.',
         'No refund request will be accepted after 5 days from the date of full payment.',
         'By making the payment, the student agrees to this condition.',
-        'To request a refund (within the 5-day window), email support@adyapan.com with your order details.',
+        'To request a refund (within the 5-day window), email operations@adyapan.comm with your order details.',
         'Approved refunds will be processed within 7–10 business days.',
       ],
     },
@@ -97,7 +97,7 @@ export default function TermsOfService() {
       title: '11. Contact',
       content: [
         'Adyapan Edutech Pvt. Ltd.',
-        'Email: support@adyapan.com',
+        'Email: operations@adyapan.comm',
         'For legal queries: legal@adyapan.com',
       ],
     },

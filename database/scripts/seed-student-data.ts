@@ -111,7 +111,7 @@ const COURSES = [
 const EDUCATION_LEVELS = ['B.Tech', 'M.Tech', 'B.Sc', 'MCA', 'MBA', 'BCA'];
 
 const SAMPLE_STUDENTS = [
-  { name: 'Rupesh Kumar', email: 'rupesh.rupak@example.com', phone: '8179124566', education: 'B.Tech' },
+  { name: 'Rupesh Kumar', email: 'rupesh.rupak@example.com', phone: '9959015407, 9177702401,8523082115', education: 'B.Tech' },
   { name: 'Ruku rupak', email: 'ruku.rupesh@example.com', phone: '923622259', education: 'M.Tech' },
   { name: 'Amit Kumar', email: 'amit.kumar@example.com', phone: '9876543212', education: 'B.Sc' },
   { name: 'Sneha Reddy', email: 'sneha.reddy@example.com', phone: '9876543213', education: 'MCA' },

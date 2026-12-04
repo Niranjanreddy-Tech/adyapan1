@@ -73,8 +73,8 @@ const SERVICE_ICONS: Record<string, React.ElementType> = {
 };
 
 const CONTACT_INFO = [
-  { icon: Phone, label: 'Direct Line', value: '+91 81791 24566', href: 'tel:+918179124566' },
-  { icon: Mail, label: 'Email Desk', value: 'support@adyapan.com', href: 'mailto:support@adyapan.com' },
+  { icon: Phone, label: 'Direct Line', value: '+91 81791 24566', href: 'tel:+919959015407, 9177702401,8523082115' },
+  { icon: Mail, label: 'Email Desk', value: 'operations@adyapan.comm', href: 'mailto:operations@adyapan.comm' },
   { icon: Clock, label: 'Working Hours', value: 'Mon - Sat, 11 AM - 8 PM', href: null },
   { icon: MapPin, label: 'HQ Hub', value: 'Toli Chowki, Hyderabad', href: '#offices' },
 ];

@@ -13,7 +13,7 @@ const WhatsAppSVG = React.memo(function WhatsAppSVG({ className = '' }: { classN
 
 function WhatsAppButton() {
   const [isOpen, setIsOpen] = useState(false);
-  const phoneNumber = '8179124566';
+  const phoneNumber = '9959015407, 9177702401,8523082115';
   const message = 'Hello! I would like to know more about your services ';
 
   const handleWhatsAppClick = useCallback(() => {

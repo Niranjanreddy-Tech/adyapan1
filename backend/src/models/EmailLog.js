@@ -30,7 +30,7 @@ const emailLogSchema = new mongoose.Schema(
     },
     from: {
       type: String,
-      default: 'support@adyapan.com',
+      default: 'operations@adyapan.comm',
     },
     subject: {
       type: String,

@@ -45,7 +45,7 @@ export default function PrivacyPolicy() {
         'Correction: Update inaccurate or incomplete data.',
         'Deletion: Request deletion of your account and data.',
         'Opt-out: Unsubscribe from marketing emails at any time.',
-        'To exercise these rights, email us at support@adyapan.com',
+        'To exercise these rights, email us at operations@adyapan.comm',
       ],
     },
     {
@@ -86,7 +86,7 @@ export default function PrivacyPolicy() {
       title: '10. Contact Us',
       content: [
         'Adyapan Edutech Pvt. Ltd.',
-        'Email: support@adyapan.com',
+        'Email: operations@adyapan.comm',
         'For privacy-related queries, please email privacy@adyapan.com',
       ],
     },

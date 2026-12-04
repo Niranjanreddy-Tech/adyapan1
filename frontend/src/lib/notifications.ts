@@ -138,7 +138,7 @@ function buildEmailHtml(p: PaymentNotificationPayload): string {
 
             <p style="margin:0;font-size:13px;color:#9ca3af;line-height:1.6;">
               Need help? Reply to this email or reach us at
-              <a href="mailto:support@adyapan.com" style="color:#ffa800;">support@adyapan.com</a>
+              <a href="mailto:operations@adyapan.comm" style="color:#ffa800;">operations@adyapan.comm</a>
             </p>
           </td>
         </tr>

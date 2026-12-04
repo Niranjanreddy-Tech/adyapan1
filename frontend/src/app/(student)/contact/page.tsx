@@ -26,8 +26,8 @@ export default function ContactPage() {
     '@type': 'LocalBusiness',
     name: 'Adyapan Edutech Pvt. Ltd.',
     url: BASE_URL,
-    telephone: '+91-8179124566',
-    email: 'support@adyapan.com',
+    telephone: '+91-9959015407, 9177702401,8523082115',
+    email: 'operations@adyapan.comm',
     image: `${BASE_URL}/newadylogo.png`,
     address: {
       '@type': 'PostalAddress',

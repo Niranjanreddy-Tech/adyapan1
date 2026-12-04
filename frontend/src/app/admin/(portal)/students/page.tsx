@@ -79,7 +79,7 @@ const emptyLmsForm: LMSAccess = {
   batchName: '',
   mentorName: '',
   counselorName: '',
-  supportContact: 'support@adyapan.com',
+  supportContact: 'operations@adyapan.comm',
   whatsappNumber: '',
   certificationGuidance: '',
 };
@@ -260,7 +260,7 @@ function StudentDetailModal({
                   <input
                     value={lmsForm.supportContact}
                     onChange={e => updateLms('supportContact', e.target.value)}
-                    placeholder="support@adyapan.com"
+                    placeholder="operations@adyapan.comm"
                     className="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-[#ffa800]"
                   />
                 </label>

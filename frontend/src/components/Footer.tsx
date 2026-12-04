@@ -189,8 +189,8 @@ const Footer = () => {
               {/* Phone */}
               <li>
                 <a
-                  href="tel:8179124566"
-                  aria-label="Call us at 8179124566"
+                  href="tel:9959015407, 9177702401,8523082115"
+                  aria-label="Call us at 9959015407, 9177702401,8523082115"
                   className="flex items-center gap-3 group min-h-[44px]"
                 >
                   <div
@@ -214,8 +214,8 @@ const Footer = () => {
               {/* Email */}
               <li>
                 <a
-                  href="mailto:support@adyapan.com"
-                  aria-label="Email us at support@adyapan.com"
+                  href="mailto:operations@adyapan.comm"
+                  aria-label="Email us at operations@adyapan.comm"
                   className="flex items-center gap-3 group min-h-[44px]"
                 >
                   <div
@@ -231,7 +231,7 @@ const Footer = () => {
                     </svg>
                   </div>
                   <span className="text-gray-300 text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium break-all">
-                    support@adyapan.com
+                    operations@adyapan.comm
                   </span>
                 </a>
               </li>

@@ -213,7 +213,7 @@ async function sendConfirmationEmails(projectRequest: any, paymentId: string) {
   <p style="text-align:center;margin:0 0 24px;">
     <a href="${appUrl}/company/my-projects" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#ffa800,#ff6b00);color:#fff;font-size:14px;font-weight:700;text-decoration:none;border-radius:12px;">Track Your Project -></a>
   </p>
-  <p style="font-size:13px;color:#6b7280;margin:0;">Questions? <a href="mailto:support@adyapan.com" style="color:#ea580c;">support@adyapan.com</a></p>
+  <p style="font-size:13px;color:#6b7280;margin:0;">Questions? <a href="mailto:operations@adyapan.comm" style="color:#ea580c;">operations@adyapan.comm</a></p>
 </td></tr>
 <tr><td style="background:#1a1a2e;padding:20px 40px;text-align:center;">
   <p style="margin:0;font-size:12px;font-weight:700;color:#ffa800;">Adyapan Skills</p>

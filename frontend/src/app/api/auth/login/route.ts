@@ -120,7 +120,7 @@ export async function POST(request: NextRequest) {
     /* â"€â"€ Account status checks â"€â"€ */
     if (user.accountStatus === 'blocked') {
       return NextResponse.json(
-        { error: 'Your account has been suspended. Contact support@adyapan.com.' },
+        { error: 'Your account has been suspended. Contact operations@adyapan.comm.' },
         { status: 403 }
       );
     }

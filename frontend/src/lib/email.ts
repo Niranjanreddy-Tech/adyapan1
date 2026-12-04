@@ -211,7 +211,7 @@ export async function sendPaymentSuccessEmail(p: SuccessEmailPayload): Promise<b
     </table>
 
     <p style="margin:0 0 36px;font-size:14px;color:#374151;line-height:1.7;">
-      Questions? Email us at <a href="mailto:support@adyapan.com" style="color:#ea580c;font-weight:600;">support@adyapan.com</a>
+      Questions? Email us at <a href="mailto:operations@adyapan.comm" style="color:#ea580c;font-weight:600;">operations@adyapan.comm</a>
     </p>
   </td></tr>
 
@@ -256,7 +256,7 @@ ${meta.benefits.map(b => `- ${b}`).join('\n')}
 
 Go to your dashboard: ${APP_URL}/dashboard/student
 
-Questions? Email: support@adyapan.com
+Questions? Email: operations@adyapan.comm
 
 - Adyapan Skills Team`;
 
@@ -357,7 +357,7 @@ export async function sendPaymentFailureEmail(p: FailureEmailPayload): Promise<b
 
     <p style="margin:0 0 36px;font-size:13px;color:#9ca3af;text-align:center;">
       If the issue persists, contact us at
-      <a href="mailto:support@adyapan.com" style="color:#ea580c;font-weight:600;">support@adyapan.com</a>
+      <a href="mailto:operations@adyapan.comm" style="color:#ea580c;font-weight:600;">operations@adyapan.comm</a>
     </p>
   </td></tr>
 
@@ -393,7 +393,7 @@ ${p.failureReason ? `- Reason: ${p.failureReason}` : ''}
 
 Retry your payment: ${retryLink}
 
-Need help? Email: support@adyapan.com
+Need help? Email: operations@adyapan.comm
 
 - Adyapan Skills Team`;
 
@@ -518,7 +518,7 @@ export async function sendCertificateReadyEmail(p: CertificateEmailPayload): Pro
 
     <p style="margin:0 0 36px;font-size:14px;color:#374151;line-height:1.7;">
       Share your achievement on LinkedIn and tag <strong>@AdyapanSkills</strong>!<br/>
-      Questions? Email us at <a href="mailto:support@adyapan.com" style="color:#ea580c;font-weight:600;">support@adyapan.com</a>
+      Questions? Email us at <a href="mailto:operations@adyapan.comm" style="color:#ea580c;font-weight:600;">operations@adyapan.comm</a>
     </p>
   </td></tr>
   <tr>
@@ -598,7 +598,7 @@ export async function sendWelcomeEmail(p: WelcomeEmailPayload): Promise<boolean>
       </tr>
     </table>
     <p style="margin:0 0 36px;font-size:14px;color:#374151;line-height:1.7;">
-      Questions? Email us at <a href="mailto:support@adyapan.com" style="color:#ea580c;font-weight:600;">support@adyapan.com</a>
+      Questions? Email us at <a href="mailto:operations@adyapan.comm" style="color:#ea580c;font-weight:600;">operations@adyapan.comm</a>
     </p>
   </td></tr>
   <tr>
@@ -790,7 +790,7 @@ export async function sendAdminCertificateEmail(p: AdminCertificateEmailPayload)
         <p style="margin:0;font-size:13px;color:#6b7280;">
           <a href="${APP_URL}" style="color:#ea580c;text-decoration:none;">www.adyapan.com</a>
           &nbsp;&middot;&nbsp;
-          <a href="mailto:support@adyapan.com" style="color:#ea580c;text-decoration:none;">support@adyapan.com</a>
+          <a href="mailto:operations@adyapan.comm" style="color:#ea580c;text-decoration:none;">operations@adyapan.comm</a>
         </p>
       </td></tr>
     </table>
@@ -803,7 +803,7 @@ export async function sendAdminCertificateEmail(p: AdminCertificateEmailPayload)
       <p style="margin:0 0 8px;font-size:12px;color:#9ca3af;">
         <a href="${APP_URL}" style="color:#9ca3af;text-decoration:none;">www.adyapan.com</a>
         &nbsp;&middot;&nbsp;
-        <a href="mailto:support@adyapan.com" style="color:#9ca3af;text-decoration:none;">support@adyapan.com</a>
+        <a href="mailto:operations@adyapan.comm" style="color:#9ca3af;text-decoration:none;">operations@adyapan.comm</a>
       </p>
       <p style="margin:0;font-size:11px;color:#6b7280;">&copy; ${new Date().getFullYear()} Adyapan Skills &middot; All rights reserved</p>
     </td>
@@ -849,7 +849,7 @@ Once again, congratulations on your achievement!
 Warm Regards,
 Adyapan Edutech Pvt. Ltd.
 www.adyapan.com
-support@adyapan.com
+operations@adyapan.comm
 
 Learn - Grow - Achieve`;
 

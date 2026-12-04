@@ -291,7 +291,7 @@ export default function CertificationEnrollModal({
                       </motion.button>
 
                       <motion.a
-                        href="tel:+918179124566"
+                        href="tel:+919959015407, 9177702401,8523082115"
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         className="flex-1 py-3.5 rounded-xl font-semibold text-gray-700 text-sm flex items-center justify-center gap-2 border-2 border-gray-200 hover:border-gray-300 bg-white transition-all"

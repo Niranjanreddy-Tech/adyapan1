@@ -41,7 +41,7 @@ const studentLMSAccessSchema = new Schema<StudentLMSAccessDocument>(
     batchName:             { type: String, default: '', trim: true },
     mentorName:            { type: String, default: '', trim: true },
     counselorName:         { type: String, default: '', trim: true },
-    supportContact:        { type: String, default: 'support@adyapan.com', trim: true },
+    supportContact:        { type: String, default: 'operations@adyapan.comm', trim: true },
     whatsappNumber:        { type: String, default: '', trim: true },
     certificationGuidance: { type: String, default: '', trim: true },
     assignedBy:            { type: String, default: '', index: true },

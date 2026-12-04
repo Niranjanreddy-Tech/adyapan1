@@ -587,7 +587,7 @@ function CheckoutPageInner() {
             <div className="flex items-center gap-4 text-sm text-gray-400 pb-4">
               <Link href="/programs" className="hover:text-orange-600 transition-colors">&larr; Go back to programs</Link>
               <span>|</span>
-              <a href="mailto:support@adyapan.com" className="hover:text-orange-600 transition-colors">Contact Support</a>
+              <a href="mailto:operations@adyapan.comm" className="hover:text-orange-600 transition-colors">Contact Support</a>
             </div>
           </div>
 
