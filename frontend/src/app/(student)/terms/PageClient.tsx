@@ -97,7 +97,8 @@ export default function TermsOfService() {
       title: '11. Contact',
       content: [
         'Adyapan Edutech Pvt. Ltd.',
-        'Email: operations@adyapan.com',
+        'Operations Department: operations@adyapan.com | +91 9959015407, +91 9177702401, +91 8523082115',
+        'HR Team: hr@adyapan.com, info_hr@adyapan.com, support@adyapan.com | +91 7416700129',
         'For legal queries: legal@adyapan.com',
       ],
     },

@@ -14,9 +14,10 @@ import {
   Copy, ExternalLink, ShieldCheck, UserCheck, MessageCircle,
   LifeBuoy, KeyRound, Check, Timer, Users,
   Search, Filter, LogOut, ArrowRight, Sparkles, Compass,
-  Eye, EyeOff, X, PhoneCall, CheckCircle2,
+  Eye, EyeOff, X, PhoneCall, CheckCircle2, Mail, Building2,
 } from 'lucide-react';
 import { ALL_PROGRAMS, CourseProgram, getThumbnail } from '@/lib/courseData';
+import { CONTACT_DEPARTMENTS } from '@/data/contactInfo';
 
 /* ── Types ──────────────────────────────────────────────────────── */
 interface Lesson {
@@ -1220,6 +1221,51 @@ function StudentDashboardInner() {
                   +91 82922 44709
                 </a>
               </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {CONTACT_DEPARTMENTS.map((dept) => (
+                <div
+                  key={dept.id}
+                  className={
+                    dept.id === 'operations'
+                      ? 'p-6 rounded-3xl bg-white border border-gray-200 shadow-xs space-y-4'
+                      : 'p-6 rounded-3xl bg-white border border-orange-200 shadow-xs space-y-4'
+                  }
+                >
+                  <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+                    <div>
+                      <h3 className="font-extrabold text-gray-900 text-base">{dept.title}</h3>
+                      <p className="text-xs text-gray-500 mt-0.5">{dept.subtitle}</p>
+                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                      {dept.id === 'operations' ? <Building2 className="w-5 h-5" /> : <Users className="w-5 h-5" />}
+                    </div>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-2.5">
+                    {dept.phones.map((phone) => (
+                      <a
+                        key={phone.tel}
+                        href={`tel:${phone.tel}`}
+                        className="flex items-center gap-2 p-2.5 rounded-xl bg-gray-50 hover:bg-orange-50 border border-gray-100 hover:border-orange-200 text-xs font-bold text-gray-800 hover:text-orange-600 transition-colors"
+                      >
+                        <PhoneCall className="w-4 h-4 text-orange-500 shrink-0" />
+                        <span>{phone.display}</span>
+                      </a>
+                    ))}
+                    {dept.emails.map((email) => (
+                      <a
+                        key={email.address}
+                        href={`mailto:${email.address}`}
+                        className="flex items-center gap-2 p-2.5 rounded-xl bg-gray-50 hover:bg-orange-50 border border-gray-100 hover:border-orange-200 text-xs font-bold text-gray-800 hover:text-orange-600 transition-colors break-all"
+                      >
+                        <Mail className="w-4 h-4 text-orange-500 shrink-0" />
+                        <span>{email.address}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}

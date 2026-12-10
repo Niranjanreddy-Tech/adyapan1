@@ -9,7 +9,6 @@ import {
   Mail,
   Send,
   CheckCircle,
-  Clock,
   Instagram,
   Linkedin,
   ChevronDown,
@@ -31,7 +30,6 @@ import {
   X,
   Sparkles,
   ArrowRight,
-  MapPin,
   CheckCircle2,
   Zap,
   ArrowUpRight,
@@ -39,6 +37,7 @@ import {
   Layers2,
   Radio,
   Compass,
+  Users,
 } from 'lucide-react';
 
 import EmailField from '@/components/forms/EmailField';
@@ -58,6 +57,7 @@ import {
   ProductItem,
   ServiceItem,
 } from '@/data/portfolioData';
+import { CONTACT_DEPARTMENTS as SHARED_DEPARTMENTS } from '@/data/contactInfo';
 
 const SERVICE_ICONS: Record<string, React.ElementType> = {
   Layout,
@@ -72,14 +72,37 @@ const SERVICE_ICONS: Record<string, React.ElementType> = {
   ShieldCheck,
 };
 
-const CONTACT_INFO = [
-  { icon: Phone, label: 'Direct Line', value: '+91 9959015407', href: 'tel:+919959015407' },
-  { icon: Phone, label: 'Direct Line', value: '+91 9177702401', href: 'tel:+919177702401' },
-  { icon: Phone, label: 'Direct Line', value: '+91 8523082115', href: 'tel:+918523082115' },
-  { icon: Mail, label: 'Email Desk', value: 'operations@adyapan.com', href: 'mailto:operations@adyapan.com' },
-  { icon: Clock, label: 'Working Hours', value: 'Mon - Sat, 11 AM - 8 PM', href: null },
-  { icon: MapPin, label: 'HQ Hub', value: 'Toli Chowki, Hyderabad', href: '#offices' },
-];
+const DEPARTMENT_STYLES = {
+  operations: {
+    icon: Building2,
+    borderClass: 'border-gray-200/90 hover:border-orange-300',
+    badgeClass: 'bg-orange-50 text-orange-700 border-orange-200/80',
+  },
+  hr: {
+    icon: Users,
+    borderClass: 'border-orange-200/80 hover:border-orange-400',
+    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200/80',
+  },
+} as const;
+
+const CONTACT_DEPARTMENTS = SHARED_DEPARTMENTS.map((dept) => ({
+  ...dept,
+  ...DEPARTMENT_STYLES[dept.id],
+  items: [
+    ...dept.phones.map((p) => ({
+      icon: Phone,
+      label: dept.id === 'hr' ? 'HR Helpline' : 'Direct Line',
+      value: p.display,
+      href: `tel:${p.tel}`,
+    })),
+    ...dept.emails.map((e) => ({
+      icon: Mail,
+      label: e.label,
+      value: e.address,
+      href: `mailto:${e.address}`,
+    })),
+  ],
+}));
 
 const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/adyapan_?igsh=MWw1NGwwNTIwZXU2eQ==',
@@ -283,25 +306,51 @@ export default function ContactPageClient() {
             {/* Direct Communication Channels */}
             <div className="space-y-3 pt-2">
               <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Direct Contact Channels</p>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {CONTACT_INFO.slice(0, 4).map((item, idx) => {
-                  const Icon = item.icon;
+              <div className="grid sm:grid-cols-2 gap-3.5">
+                {CONTACT_DEPARTMENTS.map((dept) => {
+                  const DeptIcon = dept.icon;
                   return (
-                    <a
-                      key={idx}
-                      href={item.href || '#'}
-                      className="p-3.5 rounded-2xl bg-white border border-gray-200/80 shadow-2xs hover:border-orange-400 hover:shadow-sm transition-all flex items-center gap-3 group"
+                    <div
+                      key={dept.id}
+                      className={`p-4 rounded-2xl bg-white border ${dept.borderClass} shadow-2xs transition-all space-y-3`}
                     >
-                      <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0 group-hover:bg-[#f97316] group-hover:text-white transition-colors">
-                        <Icon className="w-5 h-5" />
+                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-gray-100">
+                        <div className="min-w-0">
+                          <h2 className="text-sm font-black text-gray-900 truncate">{dept.title}</h2>
+                          <p className="text-[11px] text-gray-500 truncate">{dept.subtitle}</p>
+                        </div>
+                        <div
+                          className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${dept.badgeClass}`}
+                        >
+                          <DeptIcon className="w-4 h-4" />
+                        </div>
                       </div>
-                      <div className="truncate">
-                        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">{item.label}</span>
-                        <span className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-orange-600 transition-colors truncate block">
-                          {item.value}
-                        </span>
+
+                      <div className="space-y-2">
+                        {dept.items.map((item, idx) => {
+                          const Icon = item.icon;
+                          return (
+                            <a
+                              key={idx}
+                              href={item.href}
+                              className="p-2 rounded-xl bg-gray-50/70 hover:bg-orange-50/80 border border-gray-100 hover:border-orange-200 transition-all flex items-center gap-2.5 group"
+                            >
+                              <div className="w-8 h-8 rounded-lg bg-white border border-gray-200/80 text-orange-600 flex items-center justify-center shrink-0 group-hover:bg-[#f97316] group-hover:text-white group-hover:border-[#f97316] transition-colors">
+                                <Icon className="w-4 h-4" />
+                              </div>
+                              <div className="min-w-0">
+                                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block leading-tight">
+                                  {item.label}
+                                </span>
+                                <span className="text-xs font-bold text-gray-900 group-hover:text-orange-600 transition-colors truncate block">
+                                  {item.value}
+                                </span>
+                              </div>
+                            </a>
+                          );
+                        })}
                       </div>
-                    </a>
+                    </div>
                   );
                 })}
               </div>

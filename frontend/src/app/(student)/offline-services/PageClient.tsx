@@ -26,6 +26,7 @@ import {
   Clock,
   Send,
   Phone,
+  Mail,
   Users,
   ShieldCheck,
   Trophy,
@@ -42,10 +43,10 @@ import NameField from '@/components/forms/NameField';
 import { isIndianMobile, INDIAN_MOBILE_MESSAGE } from '@/lib/phone';
 import { isValidEmail, EMAIL_FORMAT_MESSAGE } from '@/lib/email-format';
 import { isValidName, NAME_FORMAT_MESSAGE } from '@/lib/name-format';
+import { CONTACT_DEPARTMENTS, OPERATIONS_DEPARTMENT } from '@/data/contactInfo';
 
-/* â"€â"€ Counselor contact details â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€ */
-const COUNSELOR_PHONES = ['9959015407', '9177702401', '8523082115'];
-const COUNSELOR_WA    = `https://wa.me/919959015407?text=${encodeURIComponent('Hi Adyapan Team, I want to know about offline internship')}`;
+/* Counselor contact details */
+const COUNSELOR_WA = `https://wa.me/91${OPERATIONS_DEPARTMENT.phones[0].raw}?text=${encodeURIComponent('Hi Adyapan Team, I want to know about offline internship')}`;
 
 /* â"€â"€ Toast component â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€ */
 function Toast({
@@ -130,31 +131,53 @@ function CounselorModal({ onClose }: { onClose: () => void }) {
               Call or WhatsApp our counselor for admission guidance, batch details, and stipend eligibility.
             </p>
 
-            {/* Phone number display */}
-            <div className="mb-5 flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50 px-4 py-3">
-              <Phone className="h-5 w-5 flex-shrink-0 text-orange-500" />
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-orange-400">Counselor</p>
-                <div className="flex flex-col gap-0.5">
-                  {COUNSELOR_PHONES.map((num) => (
-                    <p key={num} className="text-xl font-black text-[#111827]">{num}</p>
-                  ))}
+            {/* Department contact boxes */}
+            <div className="mb-5 space-y-3">
+              {CONTACT_DEPARTMENTS.map((dept) => (
+                <div
+                  key={dept.id}
+                  className={
+                    dept.id === 'operations'
+                      ? 'rounded-2xl border border-orange-100 bg-orange-50 px-4 py-3 space-y-1.5'
+                      : 'rounded-2xl border border-amber-200 bg-amber-50/60 px-4 py-3 space-y-1.5'
+                  }
+                >
+                  <p className="text-xs font-bold uppercase tracking-wider text-orange-600">{dept.title}</p>
+                  <div className="space-y-1">
+                    {dept.phones.map((phone) => (
+                      <a
+                        key={phone.tel}
+                        href={`tel:${phone.tel}`}
+                        className="flex items-center gap-2 text-base font-black text-[#111827] hover:text-orange-600 transition-colors"
+                      >
+                        <Phone className="h-4 w-4 text-orange-500 shrink-0" />
+                        <span>{phone.display}</span>
+                      </a>
+                    ))}
+                    {dept.emails.map((email) => (
+                      <a
+                        key={email.address}
+                        href={`mailto:${email.address}`}
+                        className="flex items-center gap-2 text-xs font-semibold text-gray-700 hover:text-orange-600 transition-colors break-all"
+                      >
+                        <Mail className="h-3.5 w-3.5 text-orange-500 shrink-0" />
+                        <span>{email.address}</span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
 
             {/* Action buttons */}
-              <div className="flex flex-col gap-3">
-              {COUNSELOR_PHONES.map((num) => (
-                <a
-                  key={num}
-                  href={`tel:${num}`}
-                  className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#ffa800] to-[#f97316] px-6 py-3.5 font-black text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
-                >
-                  <Phone className="h-5 w-5" />
-                  Call {num}
-                </a>
-              ))}
+            <div className="flex flex-col gap-3">
+              <a
+                href={`tel:${OPERATIONS_DEPARTMENT.phones[0].tel}`}
+                className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#ffa800] to-[#f97316] px-6 py-3.5 font-black text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
+              >
+                <Phone className="h-5 w-5" />
+                Call Operations ({OPERATIONS_DEPARTMENT.phones[0].raw})
+              </a>
               <a
                 href={COUNSELOR_WA}
                 target="_blank"

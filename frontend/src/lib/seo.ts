@@ -129,12 +129,22 @@ export function organizationSchema() {
       'https://www.instagram.com/adyapan_?igsh=MWw1NGwwNTIwZXU2eQ==',
       'https://twitter.com/adyapan',
     ],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+91-9959015407, 9177702401,8523082115',
-      contactType: 'customer service',
-      availableLanguage: ['English', 'Hindi'],
-    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+91-9959015407, +91-9177702401, +91-8523082115',
+        email: 'operations@adyapan.com',
+        contactType: 'operations department',
+        availableLanguage: ['English', 'Hindi'],
+      },
+      {
+        '@type': 'ContactPoint',
+        telephone: '+91-7416700129',
+        email: 'hr@adyapan.com',
+        contactType: 'human resources',
+        availableLanguage: ['English', 'Hindi'],
+      },
+    ],
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'IN',

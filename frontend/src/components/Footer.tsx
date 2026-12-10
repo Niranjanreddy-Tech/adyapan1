@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { CONTACT_DEPARTMENTS } from '@/data/contactInfo';
 /* â"€â"€â"€ Data â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€ */
 
 const platformLinks = [
@@ -181,106 +182,79 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* â"€â"€ Col 4: Contact â"€â"€ */}
+          {/* Col 4: Contact */}
           <div>
             <SectionHeading>Contact</SectionHeading>
-            <ul className="space-y-4">
+            <div className="space-y-4">
+              {CONTACT_DEPARTMENTS.map((dept) => (
+                <div
+                  key={dept.id}
+                  className={
+                    dept.id === 'operations'
+                      ? 'rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 space-y-2.5'
+                      : 'rounded-2xl border border-orange-500/20 bg-orange-500/[0.04] p-3.5 space-y-2.5'
+                  }
+                >
+                  <p className="text-orange-400 font-semibold text-[11px] uppercase tracking-widest">
+                    {dept.title}
+                  </p>
+                  <ul className="space-y-2">
+                    {dept.phones.map((phone) => (
+                      <li key={phone.tel}>
+                        <a
+                          href={`tel:${phone.tel}`}
+                          aria-label={`Call ${dept.title} at ${phone.display}`}
+                          className="flex items-center gap-2.5 group min-h-[36px]"
+                        >
+                          <div
+                            className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                            style={{
+                              background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
+                              border: '1px solid rgba(249,115,22,0.3)',
+                            }}
+                            aria-hidden="true"
+                          >
+                            <svg className="w-3.5 h-3.5 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                          </div>
+                          <span className="text-gray-300 text-xs sm:text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium">
+                            {phone.display}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                    {dept.emails.map((email) => (
+                      <li key={email.address}>
+                        <a
+                          href={`mailto:${email.address}`}
+                          aria-label={`Email ${dept.title} at ${email.address}`}
+                          className="flex items-center gap-2.5 group min-h-[36px]"
+                        >
+                          <div
+                            className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                            style={{
+                              background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
+                              border: '1px solid rgba(249,115,22,0.3)',
+                            }}
+                            aria-hidden="true"
+                          >
+                            <svg className="w-3.5 h-3.5 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                          </div>
+                          <span className="text-gray-300 text-xs sm:text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium break-all">
+                            {email.address}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
 
-              {/* Phone */}
-              <li>
-                <a
-                  href="tel:+919959015407"
-                  aria-label="Call us at +91 9959015407"
-                  className="flex items-center gap-3 group min-h-[44px]"
-                >
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
-                      border: '1px solid rgba(249,115,22,0.3)',
-                    }}
-                    aria-hidden="true"
-                  >
-                    <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <span className="text-gray-300 text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium">
-                    +91 9959015407
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+919177702401"
-                  aria-label="Call us at +91 9177702401"
-                  className="flex items-center gap-3 group min-h-[44px]"
-                >
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
-                      border: '1px solid rgba(249,115,22,0.3)',
-                    }}
-                    aria-hidden="true"
-                  >
-                    <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <span className="text-gray-300 text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium">
-                    +91 9177702401
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+918523082115"
-                  aria-label="Call us at +91 8523082115"
-                  className="flex items-center gap-3 group min-h-[44px]"
-                >
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
-                      border: '1px solid rgba(249,115,22,0.3)',
-                    }}
-                    aria-hidden="true"
-                  >
-                    <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <span className="text-gray-300 text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium">
-                    +91 8523082115
-                  </span>
-                </a>
-              </li>
-
-              {/* Email */}
-              <li>
-                <a
-                  href="mailto:operations@adyapan.com"
-                  aria-label="Email us at operations@adyapan.com"
-                  className="flex items-center gap-3 group min-h-[44px]"
-                >
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
-                      border: '1px solid rgba(249,115,22,0.3)',
-                    }}
-                    aria-hidden="true"
-                  >
-                    <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <span className="text-gray-300 text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium break-all">
-                    operations@adyapan.com
-                  </span>
-                </a>
-              </li>
+            <ul className="space-y-4 mt-5">
 
               {/* Head Office */}
               <li>

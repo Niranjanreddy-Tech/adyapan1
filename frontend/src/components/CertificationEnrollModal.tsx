@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Phone, CheckCircle, Loader2, CalendarDays } from 'lucide-react';
+import { X, Send, Phone, Mail, CheckCircle, Loader2, CalendarDays } from 'lucide-react';
+import { CONTACT_DEPARTMENTS } from '@/data/contactInfo';
 import EmailField from '@/components/forms/EmailField';
 import PhoneField from '@/components/forms/PhoneField';
 import NameField from '@/components/forms/NameField';
@@ -273,14 +274,14 @@ export default function CertificationEnrollModal({
                       </p>
                     )}
 
-                    {/* Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                    {/* Submit Button */}
+                    <div className="pt-2">
                       <motion.button
                         type="submit"
                         disabled={status === 'loading'}
                         whileHover={status !== 'loading' ? { scale: 1.02 } : {}}
                         whileTap={status !== 'loading' ? { scale: 0.98 } : {}}
-                        className="flex-1 py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed transition-all"
+                        className="w-full py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed transition-all"
                         style={{ background: 'linear-gradient(135deg, #f97316, #ea580c)' }}
                       >
                         {status === 'loading' ? (
@@ -289,31 +290,44 @@ export default function CertificationEnrollModal({
                           <><Send className="w-4 h-4" /> Enroll Now</>
                         )}
                       </motion.button>
+                    </div>
 
-                      <motion.a
-                        href="tel:+919959015407"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="flex-1 py-3.5 rounded-xl font-semibold text-gray-700 text-sm flex items-center justify-center gap-2 border-2 border-gray-200 hover:border-gray-300 bg-white transition-all"
-                      >
-                        <Phone className="w-4 h-4" /> +91 9959015407
-                      </motion.a>
-                      <motion.a
-                        href="tel:+919177702401"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="flex-1 py-3.5 rounded-xl font-semibold text-gray-700 text-sm flex items-center justify-center gap-2 border-2 border-gray-200 hover:border-gray-300 bg-white transition-all"
-                      >
-                        <Phone className="w-4 h-4" /> +91 9177702401
-                      </motion.a>
-                      <motion.a
-                        href="tel:+918523082115"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="flex-1 py-3.5 rounded-xl font-semibold text-gray-700 text-sm flex items-center justify-center gap-2 border-2 border-gray-200 hover:border-gray-300 bg-white transition-all"
-                      >
-                        <Phone className="w-4 h-4" /> +91 8523082115
-                      </motion.a>
+                    {/* Direct Contact Boxes */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                      {CONTACT_DEPARTMENTS.map((dept) => (
+                        <div
+                          key={dept.id}
+                          className={
+                            dept.id === 'operations'
+                              ? 'rounded-xl border border-gray-200 bg-gray-50/70 p-3 space-y-1.5'
+                              : 'rounded-xl border border-orange-200 bg-orange-50/40 p-3 space-y-1.5'
+                          }
+                        >
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-gray-800">{dept.title}</p>
+                          <div className="space-y-1">
+                            {dept.phones.map((phone) => (
+                              <a
+                                key={phone.tel}
+                                href={`tel:${phone.tel}`}
+                                className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 hover:text-orange-600 transition-colors"
+                              >
+                                <Phone className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                                <span>{phone.display}</span>
+                              </a>
+                            ))}
+                            {dept.emails.map((email) => (
+                              <a
+                                key={email.address}
+                                href={`mailto:${email.address}`}
+                                className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-orange-600 transition-colors break-all"
+                              >
+                                <Mail className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                                <span>{email.address}</span>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
                     </div>
 
                     {/* Disclaimer */}
