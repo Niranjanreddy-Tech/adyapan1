@@ -427,7 +427,7 @@ export default function ContactPageClient() {
                       label="EMAIL ADDRESS"
                       email={form.email}
                       onEmailChange={(v) => setForm((prev) => ({ ...prev, email: v }))}
-                      placeholder="john@example.com"
+                      placeholder="ruku@example.com"
                       inputClassName="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#ffa800] focus:ring-2 focus:ring-orange-100 transition-all"
                       labelClassName="block text-[11px] font-bold text-gray-700 uppercase mb-1"
                     />
@@ -940,11 +940,10 @@ export default function ContactPageClient() {
             <button
               key={app.id}
               onClick={() => setActiveAppIndex(i)}
-              className={`flex items-center gap-2.5 px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all border ${
-                activeAppIndex === i
+              className={`flex items-center gap-2.5 px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all border ${activeAppIndex === i
                   ? 'bg-[#f97316] text-white border-[#f97316] shadow-md shadow-orange-500/20 scale-105'
                   : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300'
-              }`}
+                }`}
             >
               <div className="w-5 h-5 rounded-md overflow-hidden relative shrink-0">
                 <Image src={app.iconPath} alt={app.name} fill sizes="20px" className="object-cover" />
@@ -1235,9 +1234,8 @@ export default function ContactPageClient() {
                 >
                   <span>{faq.question}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-gray-400 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-orange-600' : ''
-                    }`}
+                    className={`w-4 h-4 text-gray-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-orange-600' : ''
+                      }`}
                   />
                 </button>
                 <AnimatePresence>

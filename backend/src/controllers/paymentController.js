@@ -152,7 +152,7 @@ const createOrder = async (req, res) => {
  *   razorpay_payment_id: 'pay_XXXXX',
  *   razorpay_signature: 'signature_hash',
  *   name: 'John Doe',
- *   email: 'john@example.com',
+ *   email: 'ruku@example.com',
  *   phone: '9876543210',
  *   plan: 'plan-4-premium',
  *   amount: 15000
