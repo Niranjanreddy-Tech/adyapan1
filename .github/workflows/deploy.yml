@@ -45,18 +45,7 @@ jobs:
 
           TOKEN="$(jq -r '.value' <<< "$TOKEN_JSON")"
 
-          python3 - "$TOKEN" <<'PYTOKEN'
-import base64
-import json
-import sys
-
-payload = sys.argv[1].split(".")[1]
-payload += "=" * (-len(payload) % 4)
-claims = json.loads(base64.urlsafe_b64decode(payload))
-
-for key in ("iss", "aud", "sub"):
-    print(f"{key}: {claims.get(key)}")
-PYTOKEN
+          python3 -c 'import base64,json,sys; p=sys.argv[1].split(".")[1]; p += "=" * (-len(p) % 4); c=json.loads(base64.urlsafe_b64decode(p)); [print(f"{k}: {c.get(k)}") for k in ("iss","aud","sub")]' "$TOKEN"
 
           echo "OIDC diagnostic complete. Deployment intentionally stopped."
           exit 0
