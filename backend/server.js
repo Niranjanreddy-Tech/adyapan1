@@ -50,6 +50,7 @@ const adminRoutes          = require('./src/routes/adminRoutes');
 const uploadRoutes         = require('./src/routes/uploadRoutes');
 
 const app  = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || process.env.BACKEND_PORT || 5000;
 const isProd = process.env.NODE_ENV === 'production';
 
