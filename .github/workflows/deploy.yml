@@ -1,0 +1,144 @@
+name: Deploy Adyapan to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: adyapan-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build artifact and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Create release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          git archive --format=tar.gz \
+            --output=release.tar.gz \
+            "$GITHUB_SHA"
+          ls -lh release.tar.gz
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::254405570284:role/Adyapan-GitHub-Deploy-Role
+          aws-region: ap-south-1
+
+      - name: Upload release to private S3
+        shell: bash
+        run: |
+          set -euo pipefail
+          aws s3 cp release.tar.gz \
+            "s3://adyapan-deploy-artifacts-254405570284/releases/${GITHUB_SHA}.tar.gz" \
+            --region ap-south-1 \
+            --sse AES256
+
+      - name: Trigger EC2 deployment through SSM
+        shell: bash
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "ERROR: Invalid release SHA."
+            exit 1
+          fi
+
+          cat > /tmp/adyapan-remote-command.sh <<EOF
+          set -Eeuo pipefail
+
+          RELEASE_SHA="${RELEASE_SHA}"
+
+          if [[ ! "\${RELEASE_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "ERROR: Invalid release SHA on EC2."
+            exit 1
+          fi
+
+          RELEASE_ROOT="/home/ubuntu/adyapan-releases"
+          RELEASE_DIR="\${RELEASE_ROOT}/\${RELEASE_SHA}"
+          ARTIFACT="/tmp/adyapan-\${RELEASE_SHA}.tar.gz"
+
+          sudo -u ubuntu mkdir -p "\${RELEASE_ROOT}"
+          sudo -u ubuntu rm -rf "\${RELEASE_DIR}"
+          sudo -u ubuntu mkdir -p "\${RELEASE_DIR}"
+
+          sudo -u ubuntu aws s3 cp \
+            "s3://adyapan-deploy-artifacts-254405570284/releases/\${RELEASE_SHA}.tar.gz" \
+            "\${ARTIFACT}" \
+            --region ap-south-1 \
+            --only-show-errors
+
+          sudo -u ubuntu tar -xzf "\${ARTIFACT}" -C "\${RELEASE_DIR}"
+
+          sudo -u ubuntu bash "\${RELEASE_DIR}/scripts/deploy-ec2.sh"
+
+          rm -f "\${ARTIFACT}"
+          EOF
+
+          jq -n --rawfile command /tmp/adyapan-remote-command.sh \
+            '{commands: [$command], executionTimeout: ["1800"]}' \
+            > /tmp/adyapan-ssm-parameters.json
+
+          COMMAND_ID=$(aws ssm send-command \
+            --region ap-south-1 \
+            --instance-ids i-0ec980a2b5e704ca3 \
+            --document-name AWS-RunShellScript \
+            --comment "Adyapan deployment ${RELEASE_SHA}" \
+            --timeout-seconds 1800 \
+            --parameters file:///tmp/adyapan-ssm-parameters.json \
+            --query 'Command.CommandId' \
+            --output text)
+
+          echo "SSM Command ID: ${COMMAND_ID}"
+
+          for attempt in $(seq 1 192); do
+            STATUS=$(aws ssm get-command-invocation \
+              --region ap-south-1 \
+              --command-id "$COMMAND_ID" \
+              --instance-id i-0ec980a2b5e704ca3 \
+              --query 'Status' \
+              --output text 2>/dev/null || echo "Pending")
+
+            echo "Deployment status: ${STATUS} (${attempt}/192)"
+
+            case "$STATUS" in
+              Success)
+                aws ssm get-command-invocation \
+                  --region ap-south-1 \
+                  --command-id "$COMMAND_ID" \
+                  --instance-id i-0ec980a2b5e704ca3 \
+                  --query 'StandardOutputContent' \
+                  --output text
+                exit 0
+                ;;
+              Failed|TimedOut|Cancelled|Cancelling|DeliveryTimedOut|ExecutionTimedOut|Undeliverable|Terminated|InvalidPlatform|AccessDenied)
+                aws ssm get-command-invocation \
+                  --region ap-south-1 \
+                  --command-id "$COMMAND_ID" \
+                  --instance-id i-0ec980a2b5e704ca3 \
+                  --output json || true
+                exit 1
+                ;;
+            esac
+
+            sleep 10
+          done
+
+          echo "ERROR: Timed out waiting for SSM deployment."
+          exit 1
