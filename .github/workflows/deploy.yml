@@ -33,13 +33,32 @@ jobs:
             "$GITHUB_SHA"
           ls -lh release.tar.gz
 
+      - name: Diagnose GitHub OIDC claims
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+
+          TOKEN_JSON="$(curl -fsS \
+            -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com")"
+
+          TOKEN="$(jq -r '.value' <<< "$TOKEN_JSON")"
+
+          python3 -c 'import base64,json,sys; p=sys.argv[1].split(".")[1]; p += "=" * (-len(p) % 4); c=json.loads(base64.urlsafe_b64decode(p)); [print(f"{k}: {c.get(k)}") for k in ("iss","aud","sub")]' "$TOKEN"
+
+          echo "OIDC diagnostic complete. Deployment intentionally stopped."
+          exit 0
+
       - name: Configure AWS credentials using OIDC
+        if: false
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::254405570284:role/Adyapan-GitHub-Deploy-Role
           aws-region: ap-south-1
 
       - name: Upload release to private S3
+        if: false
         shell: bash
         run: |
           set -euo pipefail
@@ -49,6 +68,7 @@ jobs:
             --sse AES256
 
       - name: Trigger EC2 deployment through SSM
+        if: false
         shell: bash
         env:
           RELEASE_SHA: ${{ github.sha }}
