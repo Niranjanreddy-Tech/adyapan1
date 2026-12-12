@@ -6,8 +6,8 @@ import WebsiteTracker from '@/components/WebsiteTracker';
 import InactivityTimeout from '@/components/InactivityTimeout';
 
 const inter = Inter({
-  subsets:  ['latin'],
-  display:  'swap',          // prevent FOIT
+  subsets: ['latin'],
+  display: 'swap',          // prevent FOIT
   variable: '--font-inter',
 });
 
@@ -16,19 +16,19 @@ const APP_URL =
   (process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://adyapan.com');
 
 export const viewport: Viewport = {
-  width:            'device-width',
-  initialScale:     1,
-  maximumScale:     5,
-  viewportFit:      'cover',
-  themeColor:       '#14162a',
-  colorScheme:      'light',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#14162a',
+  colorScheme: 'light',
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
 
   title: {
-    default:  'Adyapan - Learn, Earn & Get Placed',
+    default: 'Adyapan - Learn, Earn & Get Placed',
     template: '%s | Adyapan',
   },
   description:
@@ -38,46 +38,46 @@ export const metadata: Metadata = {
     'data science course', 'machine learning', 'web development',
     'adyapan', 'edtech india', 'live online classes', 'career guidance',
   ],
-  authors:  [{ name: 'Adyapan Edutech Pvt. Ltd.', url: APP_URL }],
-  creator:  'Adyapan Edutech Pvt. Ltd.',
-  publisher:'Adyapan Edutech Pvt. Ltd.',
+  authors: [{ name: 'Adyapan Edutech Pvt. Ltd.', url: APP_URL }],
+  creator: 'Adyapan Edutech Pvt. Ltd.',
+  publisher: 'Adyapan Edutech Pvt. Ltd.',
   robots: {
-    index:          true,
-    follow:         true,
+    index: true,
+    follow: true,
     googleBot: {
-      index:             true,
-      follow:            true,
+      index: true,
+      follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
-      'max-snippet':       -1,
+      'max-snippet': -1,
     },
   },
 
   openGraph: {
-    type:        'website',
-    locale:      'en_IN',
-    url:         APP_URL,
-    siteName:    'Adyapan',
-    title:       'Adyapan - Learn, Earn & Get Placed',
+    type: 'website',
+    locale: 'en_IN',
+    url: APP_URL,
+    siteName: 'Adyapan',
+    title: 'Adyapan - Learn, Earn & Get Placed',
     description: 'Industry-relevant courses with live classes, real internship experience, and placement support.',
     images: [
       {
-        url:    '/icon-512x512.png',
-        width:  512,
+        url: '/icon-512x512.png',
+        width: 512,
         height: 512,
-        alt:    'Adyapan Logo',
-        type:   'image/png',
+        alt: 'Adyapan Logo',
+        type: 'image/png',
       },
     ],
   },
 
   twitter: {
-    card:        'summary',
-    site:        '@adyapan',
-    creator:     '@adyapan',
-    title:       'Adyapan - Learn, Earn & Get Placed',
+    card: 'summary',
+    site: '@adyapan',
+    creator: '@adyapan',
+    title: 'Adyapan - Learn, Earn & Get Placed',
     description: 'Industry-relevant courses with live classes, real internship experience, and placement support.',
-    images:      ['/icon-512x512.png'],
+    images: ['/icon-512x512.png'],
   },
 
   alternates: {
@@ -86,14 +86,14 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: '/favicon.ico',      sizes: 'any',     type: 'image/x-icon' },
-      { url: '/icon-48x48.png',   sizes: '48x48',   type: 'image/png' },
-      { url: '/icon-96x96.png',   sizes: '96x96',   type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any', type: 'image/x-icon' },
+      { url: '/icon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-96x96.png', sizes: '96x96', type: 'image/png' },
       { url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icon-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
     shortcut: [{ url: '/favicon.ico', type: 'image/x-icon' }],
-    apple:    [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
 
   manifest: '/site.webmanifest',
@@ -129,11 +129,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@type':    'EducationalOrganization',
-              name:       'Adyapan Edutech Pvt. Ltd.',
-              url:        APP_URL,
-              logo:       `${APP_URL}/icon-512x512.png`,
-              description:'India\'s leading EdTech platform offering 65+ industry-relevant courses with placement support.',
+              '@type': 'EducationalOrganization',
+              name: 'Adyapan Edutech Pvt. Ltd.',
+              url: APP_URL,
+              logo: `${APP_URL}/icon-512x512.png`,
+              description: 'India\'s leading EdTech platform offering 65+ industry-relevant courses with placement support.',
               sameAs: [
                 'https://www.linkedin.com/company/adyapan-edutech-pvt-ltd/posts/?feedView=all',
                 'https://www.instagram.com/adyapan_?igsh=MWw1NGwwNTIwZXU2eQ==',
@@ -141,17 +141,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               contactPoint: [
                 {
                   '@type':             'ContactPoint',
-                  telephone:           '+91-9959015407, +91-9177702401, +91-8523082115',
+                  telephone:           '+91-6309338075, +91-9177702762, +91-9959015407, +91-9177702401, +91-8523082115',
                   email:               'operations@adyapan.com',
                   contactType:         'operations department',
                   availableLanguage:   ['English', 'Hindi'],
                 },
                 {
-                  '@type':             'ContactPoint',
-                  telephone:           '+91-7416700129',
-                  email:               'hr@adyapan.com',
-                  contactType:         'human resources',
-                  availableLanguage:   ['English', 'Hindi'],
+                  '@type': 'ContactPoint',
+                  telephone: '+91-7416700129',
+                  email: 'hr@adyapan.com',
+                  contactType: 'human resources',
+                  availableLanguage: ['English', 'Hindi'],
                 },
               ],
             }),

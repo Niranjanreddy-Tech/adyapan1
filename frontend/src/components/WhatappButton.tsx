@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback } from 'react';
 import { X } from 'lucide-react';
+import { OPERATIONS_DEPARTMENT } from '@/data/contactInfo';
 
 const WhatsAppSVG = React.memo(function WhatsAppSVG({ className = '' }: { className?: string }) {
   return (
@@ -13,7 +14,7 @@ const WhatsAppSVG = React.memo(function WhatsAppSVG({ className = '' }: { classN
 
 function WhatsAppButton() {
   const [isOpen, setIsOpen] = useState(false);
-  const phoneNumber = '9959015407, 9177702401,8523082115';
+  const phoneNumber = `91${OPERATIONS_DEPARTMENT.phones[0].raw}`;
   const message = 'Hello! I would like to know more about your services ';
 
   const handleWhatsAppClick = useCallback(() => {

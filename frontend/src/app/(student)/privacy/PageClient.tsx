@@ -86,8 +86,8 @@ export default function PrivacyPolicy() {
       title: '10. Contact Us',
       content: [
         'Adyapan Edutech Pvt. Ltd.',
-        'Operations Department: operations@adyapan.com | +91 9959015407, +91 9177702401, +91 8523082115',
-        'HR Team: hr@adyapan.com, info_hr@adyapan.com, support@adyapan.com | +91 7416700129',
+        'Operations Department: operations@adyapan.com | +91 6309338075, +91 9177702762, +91 9959015407, +91 9177702401, +91 8523082115',
+        'HR Team: hr@adyapan.com, info_hr@adyapan.com | +91 7416700129',
         'For privacy-related queries, please email privacy@adyapan.com',
       ],
     },

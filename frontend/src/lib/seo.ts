@@ -132,7 +132,7 @@ export function organizationSchema() {
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        telephone: '+91-9959015407, +91-9177702401, +91-8523082115',
+        telephone: '+91-6309338075, +91-9177702762, +91-9959015407, +91-9177702401, +91-8523082115',
         email: 'operations@adyapan.com',
         contactType: 'operations department',
         availableLanguage: ['English', 'Hindi'],
