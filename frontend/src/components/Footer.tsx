@@ -55,6 +55,27 @@ const socialLinks = [
   },
 ];
 
+const officeLocations = [
+  {
+    label: 'Head Office',
+    company: 'Adyapan Edutech Pvt Ltd',
+    address: 'Sattva Magnus, Sabza Colony, Toli Chowki, Hyderabad, Telangana 500008',
+    href: 'https://maps.google.com/?q=ADYAPAN+EDUTECH+PRIVATE+LIMITED+Shaikpet+Hyderabad+Telangana',
+  },
+  {
+    label: 'Second Office',
+    company: 'Adyapan Edutech Pvt Ltd',
+    address: 'Cluster_malkajgiri 82, X Road, Khajaguda - Nanakramguda Rd, Radhe Nagar, Rai Durg, Telangana 500104',
+    href: 'https://maps.google.com/?q=ADYAPAN+EDUTECH+PRIVATE+LIMITED+Khajaguda+Rai+Durg+Hyderabad+500104',
+  },
+  {
+    label: 'Third Office',
+    company: 'Adyapan Edutech Pvt Ltd',
+    address: 'IndiQube Pearl, Mindspace Rd, Gachibowli, Hyderabad, Telangana 500032',
+    href: 'https://www.google.com/maps/search/?api=1&query=ADYAPAN+EDUTECH+PRIVATE+LIMITED+Gachibowli+Hyderabad',
+  },
+];
+
 /* â"€â"€â"€ Sub-components â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€â"€ */
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
@@ -119,17 +140,16 @@ const Footer = () => {
         />
       </div>
 
-      {/* â"€â"€ Main content â"€â"€ */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10 pb-8">
+      {/* Main content */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-8">
 
-        {/* 4-column responsive grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-0">
+        {/* Top balanced 12-col layout: Brand + Links (5 cols) | Contact Boxes (7 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-          {/* â"€â"€ Col 1: Brand â"€â"€ */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="inline-block mb-4 group" aria-label="Adyapan home">
-              <div
-              >
+          {/* Left: Brand + Navigation Links */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div>
+              <Link href="/" className="inline-block mb-4 group" aria-label="Adyapan home">
                 <Image
                   src="/newadylogo.png"
                   alt="Adyapan"
@@ -138,231 +158,192 @@ const Footer = () => {
                   className="h-10 w-auto"
                   loading="lazy"
                 />
+              </Link>
+
+              <p className="text-gray-300/90 text-sm leading-relaxed mb-5 max-w-md">
+                Transforming India's talent landscape through industry-relevant education, real-world experience, and career-focused programs.
+              </p>
+
+              {/* Social icons */}
+              <div className="flex items-center gap-2.5 flex-wrap">
+                {socialLinks.map(({ href, label, icon, buttonClass }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Follow us on ${label}`}
+                    className={`w-9 h-9 flex items-center justify-center text-white rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 ${buttonClass}`}
+                  >
+                    {icon}
+                  </a>
+                ))}
               </div>
-            </Link>
+            </div>
 
-            <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
-              Transforming India's talent landscape through industry-relevant education, real-world experience, and career-focused programs.
-            </p>
+            {/* Platform & Legal side-by-side */}
+            <div className="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
+              <div>
+                <SectionHeading>Platform</SectionHeading>
+                <ul className="space-y-1">
+                  {platformLinks.map((link) => (
+                    <NavLink key={link.label} {...link} />
+                  ))}
+                </ul>
+              </div>
 
-            {/* Social icons */}
-            <div className="flex items-center gap-2 flex-wrap">
-              {socialLinks.map(({ href, label, icon, buttonClass }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Follow us on ${label}`}
-                  className={`w-9 h-9 flex items-center justify-center text-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 ${buttonClass}`}
-                >
-                  {icon}
-                </a>
-              ))}
+              <div>
+                <SectionHeading>Legal</SectionHeading>
+                <ul className="space-y-1">
+                  {legalLinks.map((link) => (
+                    <NavLink key={link.label} {...link} />
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
 
-          {/* â"€â"€ Col 2: Platform â"€â"€ */}
-          <div>
-            <SectionHeading>Platform</SectionHeading>
-            <ul className="space-y-1">
-              {platformLinks.map((link) => (
-                <NavLink key={link.label} {...link} />
-              ))}
-            </ul>
-          </div>
-
-          {/* â"€â"€ Col 3: Legal â"€â"€ */}
-          <div>
-            <SectionHeading>Legal</SectionHeading>
-            <ul className="space-y-1">
-              {legalLinks.map((link) => (
-                <NavLink key={link.label} {...link} />
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4: Contact */}
-          <div>
+          {/* Right: Contact Boxes (Operations Department & HR Team side-by-side) */}
+          <div className="lg:col-span-7">
             <SectionHeading>Contact</SectionHeading>
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
               {CONTACT_DEPARTMENTS.map((dept) => (
                 <div
                   key={dept.id}
                   className={
                     dept.id === 'operations'
-                      ? 'rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 space-y-2.5'
-                      : 'rounded-2xl border border-orange-500/20 bg-orange-500/[0.04] p-3.5 space-y-2.5'
+                      ? 'rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-sm p-4 flex flex-col justify-between space-y-3'
+                      : 'rounded-2xl border border-orange-500/25 bg-orange-500/[0.06] backdrop-blur-sm p-4 flex flex-col justify-between space-y-3'
                   }
                 >
-                  <p className="text-orange-400 font-semibold text-[11px] uppercase tracking-widest">
-                    {dept.title}
-                  </p>
-                  <ul className="space-y-2">
-                    {dept.phones.map((phone) => (
-                      <li key={phone.tel}>
-                        <a
-                          href={`tel:${phone.tel}`}
-                          aria-label={`Call ${dept.title} at ${phone.display}`}
-                          className="flex items-center gap-2.5 group min-h-[36px]"
-                        >
-                          <div
-                            className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
-                            style={{
-                              background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
-                              border: '1px solid rgba(249,115,22,0.3)',
-                            }}
-                            aria-hidden="true"
+                  <div className="space-y-3">
+                    <div className="pb-2.5 border-b border-white/10">
+                      <p className="text-orange-400 font-bold text-xs uppercase tracking-widest">
+                        {dept.title}
+                      </p>
+                      <p className="text-gray-400 text-[11px] mt-0.5">{dept.subtitle}</p>
+                    </div>
+
+                    <ul className="space-y-2">
+                      {dept.phones.map((phone) => (
+                        <li key={phone.tel}>
+                          <a
+                            href={`tel:${phone.tel}`}
+                            aria-label={`Call ${dept.title} at ${phone.display}`}
+                            className="flex items-center gap-2.5 group min-h-[34px]"
                           >
-                            <svg className="w-3.5 h-3.5 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                            </svg>
-                          </div>
-                          <span className="text-gray-300 text-xs sm:text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium">
-                            {phone.display}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                    {dept.emails.map((email) => (
-                      <li key={email.address}>
-                        <a
-                          href={`mailto:${email.address}`}
-                          aria-label={`Email ${dept.title} at ${email.address}`}
-                          className="flex items-center gap-2.5 group min-h-[36px]"
-                        >
-                          <div
-                            className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
-                            style={{
-                              background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
-                              border: '1px solid rgba(249,115,22,0.3)',
-                            }}
-                            aria-hidden="true"
+                            <div
+                              className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                              style={{
+                                background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
+                                border: '1px solid rgba(249,115,22,0.3)',
+                              }}
+                              aria-hidden="true"
+                            >
+                              <svg className="w-3.5 h-3.5 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                              </svg>
+                            </div>
+                            <span className="text-gray-200 text-xs sm:text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium">
+                              {phone.display}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                      {dept.emails.map((email) => (
+                        <li key={email.address}>
+                          <a
+                            href={`mailto:${email.address}`}
+                            aria-label={`Email ${dept.title} at ${email.address}`}
+                            className="flex items-center gap-2.5 group min-h-[34px]"
                           >
-                            <svg className="w-3.5 h-3.5 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                          </div>
-                          <span className="text-gray-300 text-xs sm:text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium break-all">
-                            {email.address}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                            <div
+                              className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                              style={{
+                                background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
+                                border: '1px solid rgba(249,115,22,0.3)',
+                              }}
+                              aria-hidden="true"
+                            >
+                              <svg className="w-3.5 h-3.5 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                              </svg>
+                            </div>
+                            <span className="text-gray-200 text-xs sm:text-sm group-hover:text-orange-400 transition-colors duration-200 font-medium break-all">
+                              {email.address}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {dept.id === 'hr' && (
+                    <div className="pt-3 border-t border-white/10">
+                      <p className="text-[11px] text-gray-400 leading-relaxed mb-2.5">
+                        Working Hours: <span className="text-gray-200 font-medium">Mon - Sat, 11 AM - 8 PM</span>
+                      </p>
+                      <Link
+                        href="/contact"
+                        className="inline-flex items-center justify-center w-full py-2 px-3 rounded-xl border border-orange-500/30 bg-orange-500/10 hover:bg-orange-500 hover:text-white text-orange-300 text-xs font-semibold transition-all duration-200"
+                      >
+                        Send an Inquiry →
+                      </Link>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
-
-            <ul className="space-y-4 mt-5">
-
-              {/* Head Office */}
-              <li>
-                <p className="text-orange-400 font-semibold text-[11px] uppercase tracking-widest mb-2">Head Office</p>
-                <a
-                  href="https://maps.google.com/?q=ADYAPAN+EDUTECH+PRIVATE+LIMITED+Shaikpet+Hyderabad+Telangana"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 group"
-                >
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
-                      border: '1px solid rgba(249,115,22,0.3)',
-                    }}
-                    aria-hidden="true"
-                  >
-                    <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <span className="text-gray-300 text-sm font-medium group-hover:text-orange-400 transition-colors duration-200">
-                      Adyapan Edutech Pvt Ltd
-                    </span>
-                    <span className="block text-gray-500 text-[11px] leading-tight mt-0.5">
-                      Sattva Magnus, Sabza Colony, Toli Chowki, Hyderabad, Telangana 500008
-                    </span>
-                  </div>
-                </a>
-              </li>
-
-              {/* Second Branch */}
-              <li>
-                <p className="text-orange-400 font-semibold text-[11px] uppercase tracking-widest mb-2">Second Office</p>
-                <a
-                  href="https://maps.google.com/?q=ADYAPAN+EDUTECH+PRIVATE+LIMITED+Khajaguda+Rai+Durg+Hyderabad+500104"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 group"
-                >
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
-                      border: '1px solid rgba(249,115,22,0.3)',
-                    }}
-                    aria-hidden="true"
-                  >
-                    <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <span className="text-gray-300 text-sm font-medium group-hover:text-orange-400 transition-colors duration-200">
-                      Adyapan Edutech Pvt Ltd
-                    </span>
-                    <span className="block text-gray-500 text-[11px] leading-tight mt-0.5">
-                      Cluster_malkajgiri 82, X Road, Khajaguda - Nanakramguda Rd, Radhe Nagar, Rai Durg, Telangana 500104
-                    </span>
-                  </div>
-                </a>
-              </li>
-
-              {/* Third Office */}
-              <li className="relative z-10">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=ADYAPAN+EDUTECH+PRIVATE+LIMITED+Gachibowli+Hyderabad"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block group cursor-pointer pointer-events-auto"
-                >
-                  <span className="block text-orange-400 font-semibold text-[11px] uppercase tracking-widest mb-2 group-hover:text-orange-300 transition-colors">Third Office</span>
-                  <div className="flex items-start gap-3">
-                    <div
-                      className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110"
-                      style={{
-                        background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
-                        border: '1px solid rgba(249,115,22,0.3)',
-                      }}
-                      aria-hidden="true"
-                    >
-                      <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <span className="block text-gray-300 text-sm font-medium group-hover:text-orange-400 transition-colors duration-200">
-                        Adyapan Edutech Pvt Ltd
-                      </span>
-                      <span className="block text-gray-500 text-[11px] leading-tight mt-0.5 group-hover:text-gray-400 transition-colors duration-200">
-                        IndiQube Pearl, Mindspace Rd, Gachibowli, Hyderabad, Telangana 500032
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              </li>
-            </ul>
           </div>
         </div>
 
-        {/* â"€â"€ Big brand text banner â"€â"€ */}
+        {/* 3 Offices Horizontal Row */}
+        <div className="mt-8 pt-7 border-t border-white/10">
+          <p className="text-orange-400 font-semibold text-xs uppercase tracking-widest mb-4 flex items-center gap-2">
+            <span className="w-4 h-px bg-orange-500 inline-block flex-shrink-0" aria-hidden="true" />
+            Our Hyderabad Offices
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {officeLocations.map((office) => (
+              <a
+                key={office.label}
+                href={office.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-2xl border border-white/10 bg-white/[0.03] hover:border-orange-500/40 hover:bg-white/[0.05] p-4 flex items-start gap-3 group transition-all duration-200"
+              >
+                <div
+                  className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110"
+                  style={{
+                    background: 'linear-gradient(135deg, rgba(249,115,22,0.25), rgba(249,115,22,0.12))',
+                    border: '1px solid rgba(249,115,22,0.3)',
+                  }}
+                  aria-hidden="true"
+                >
+                  <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div className="min-w-0">
+                  <span className="block text-orange-400 font-semibold text-[11px] uppercase tracking-widest mb-1">
+                    {office.label}
+                  </span>
+                  <span className="block text-gray-200 text-xs sm:text-sm font-medium group-hover:text-orange-400 transition-colors duration-200">
+                    {office.company}
+                  </span>
+                  <span className="block text-gray-400 text-[11px] leading-relaxed mt-0.5">
+                    {office.address}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Big brand text banner */}
         <div
-          className="relative w-full mb-2 flex items-center justify-center mt-2 lg:-mt-12"
+          className="relative w-full my-4 flex items-center justify-center"
           aria-hidden="true"
         >
           <div className="flex items-center justify-center flex-wrap px-4">

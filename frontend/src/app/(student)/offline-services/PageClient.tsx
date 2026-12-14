@@ -103,7 +103,7 @@ function CounselorModal({ onClose }: { onClose: () => void }) {
 
       {/* Modal */}
       <div
-        className="relative w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-[0_32px_80px_rgba(0,0,0,0.28)]"
+        className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-[0_32px_80px_rgba(0,0,0,0.28)]"
       >
           {/* Header */}
           <div className="bg-gradient-to-r from-[#ffa800] to-[#f97316] px-6 py-6 text-white">
@@ -138,19 +138,19 @@ function CounselorModal({ onClose }: { onClose: () => void }) {
                   key={dept.id}
                   className={
                     dept.id === 'operations'
-                      ? 'rounded-2xl border border-orange-100 bg-orange-50 px-4 py-3 space-y-1.5'
-                      : 'rounded-2xl border border-amber-200 bg-amber-50/60 px-4 py-3 space-y-1.5'
+                      ? 'rounded-2xl border border-orange-100 bg-orange-50 px-4 py-3 space-y-2'
+                      : 'rounded-2xl border border-amber-200 bg-amber-50/60 px-4 py-3 space-y-2'
                   }
                 >
                   <p className="text-xs font-bold uppercase tracking-wider text-orange-600">{dept.title}</p>
-                  <div className="space-y-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     {dept.phones.map((phone) => (
                       <a
                         key={phone.tel}
                         href={`tel:${phone.tel}`}
-                        className="flex items-center gap-2 text-base font-black text-[#111827] hover:text-orange-600 transition-colors"
+                        className="flex items-center gap-2 text-sm font-black text-[#111827] hover:text-orange-600 transition-colors"
                       >
-                        <Phone className="h-4 w-4 text-orange-500 shrink-0" />
+                        <Phone className="h-3.5 w-3.5 text-orange-500 shrink-0" />
                         <span>{phone.display}</span>
                       </a>
                     ))}

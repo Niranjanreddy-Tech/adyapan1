@@ -8,7 +8,6 @@ import { AuthProvider } from '@/context/AuthContext';
 
 // Dynamically import non-critical components so they don't block initial render
 const AnimatedBackground = dynamic(() => import('@/components/AnimatedBackground'), { ssr: false });
-const WelcomePopup       = dynamic(() => import('@/components/WelcomePopup'),       { ssr: false });
 const CookieConsent      = dynamic(() => import('@/components/CookieConsent'),      { ssr: false });
 // Mascot is now mounted only on the landing/home page (see HomeSections.tsx),
 // not globally across every student page, to reduce bandwidth.
@@ -24,7 +23,6 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
       <Navbar />
       <main className="flex-grow w-full">{children}</main>
       {!isDashboard && <Footer />}
-      {!isDashboard && <WelcomePopup />}
       <CookieConsent />
       <WhatsAppButton />
     </AuthProvider>

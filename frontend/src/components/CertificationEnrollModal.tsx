@@ -293,39 +293,48 @@ export default function CertificationEnrollModal({
                     </div>
 
                     {/* Direct Contact Boxes */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 items-stretch">
                       {CONTACT_DEPARTMENTS.map((dept) => (
                         <div
                           key={dept.id}
                           className={
                             dept.id === 'operations'
-                              ? 'rounded-xl border border-gray-200 bg-gray-50/70 p-3 space-y-1.5'
-                              : 'rounded-xl border border-orange-200 bg-orange-50/40 p-3 space-y-1.5'
+                              ? 'rounded-xl border border-gray-200 bg-gray-50/70 p-3 flex flex-col justify-between space-y-2'
+                              : 'rounded-xl border border-orange-200 bg-orange-50/40 p-3 flex flex-col justify-between space-y-2'
                           }
                         >
-                          <p className="text-[11px] font-bold uppercase tracking-wider text-gray-800">{dept.title}</p>
-                          <div className="space-y-1">
-                            {dept.phones.map((phone) => (
-                              <a
-                                key={phone.tel}
-                                href={`tel:${phone.tel}`}
-                                className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 hover:text-orange-600 transition-colors"
-                              >
-                                <Phone className="w-3.5 h-3.5 text-orange-500 shrink-0" />
-                                <span>{phone.display}</span>
-                              </a>
-                            ))}
-                            {dept.emails.map((email) => (
-                              <a
-                                key={email.address}
-                                href={`mailto:${email.address}`}
-                                className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-orange-600 transition-colors break-all"
-                              >
-                                <Mail className="w-3.5 h-3.5 text-orange-500 shrink-0" />
-                                <span>{email.address}</span>
-                              </a>
-                            ))}
+                          <div className="space-y-1.5">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-gray-800">{dept.title}</p>
+                            <div className={dept.phones.length > 2 ? 'grid grid-cols-2 gap-x-2 gap-y-1' : 'space-y-1'}>
+                              {dept.phones.map((phone) => (
+                                <a
+                                  key={phone.tel}
+                                  href={`tel:${phone.tel}`}
+                                  className="flex items-center gap-1 text-[11px] font-semibold text-gray-700 hover:text-orange-600 transition-colors truncate"
+                                >
+                                  <Phone className="w-3 h-3 text-orange-500 shrink-0" />
+                                  <span className="truncate">{phone.display}</span>
+                                </a>
+                              ))}
+                            </div>
+                            <div className="space-y-1 pt-0.5">
+                              {dept.emails.map((email) => (
+                                <a
+                                  key={email.address}
+                                  href={`mailto:${email.address}`}
+                                  className="flex items-center gap-1.5 text-[11px] text-gray-600 hover:text-orange-600 transition-colors break-all"
+                                >
+                                  <Mail className="w-3 h-3 text-orange-500 shrink-0" />
+                                  <span>{email.address}</span>
+                                </a>
+                              ))}
+                            </div>
                           </div>
+                          {dept.id === 'hr' && (
+                            <p className="text-[10px] text-gray-500 pt-1.5 border-t border-orange-200/60">
+                              Mon – Sat, 11 AM – 8 PM IST
+                            </p>
+                          )}
                         </div>
                       ))}
                     </div>

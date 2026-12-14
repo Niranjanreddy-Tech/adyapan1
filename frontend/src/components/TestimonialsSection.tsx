@@ -61,7 +61,7 @@ const TestimonialsSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
 
           {/* Left Sidebar */}
-          <div className="lg:sticky lg:top-20 mb-8 lg:mb-0 flex flex-col justify-between min-h-[700px]">
+          <div className="lg:sticky lg:top-20 mb-8 lg:mb-0 flex flex-col justify-between lg:min-h-[700px]">
             <div>
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#1a1a2e] mb-6 lg:mb-8 leading-tight">
                 What Our<br />Students<br />Say

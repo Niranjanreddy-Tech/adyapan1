@@ -38,6 +38,7 @@ import {
   Radio,
   Compass,
   Users,
+  Clock,
 } from 'lucide-react';
 
 import EmailField from '@/components/forms/EmailField';
@@ -255,136 +256,90 @@ export default function ContactPageClient() {
         </div>
 
         {/* 12-Column Balanced Split: Left Value Prop + Right Contact Form */}
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* LEFT COLUMN: Punchy Hero, Live Stats, Quick Contact Info */}
-          <div className="lg:col-span-6 space-y-6 lg:pt-2">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="space-y-4"
-            >
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100/70 text-orange-800 text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-[#f97316]" />
-                Direct Inquiry &amp; Client Onboarding
-              </div>
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* LEFT COLUMN: Punchy Hero, Live Stats, Social & Working Hours */}
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-6 lg:pt-1">
+            <div className="space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="space-y-4"
+              >
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100/70 text-orange-800 text-xs font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5 text-[#f97316]" />
+                  Direct Inquiry &amp; Client Onboarding
+                </div>
 
-              <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black text-gray-900 tracking-tight leading-[1.08]">
-                Let&apos;s Build Something{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f97316] via-[#ea580c] to-[#c2410c] underline decoration-orange-300 decoration-wavy decoration-2">
-                  Exceptional
-                </span>{' '}
-                Together.
-              </h1>
+                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black text-gray-900 tracking-tight leading-[1.08]">
+                  Let&apos;s Build Something{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f97316] via-[#ea580c] to-[#c2410c] underline decoration-orange-300 decoration-wavy decoration-2">
+                    Exceptional
+                  </span>{' '}
+                  Together.
+                </h1>
 
-              <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
-                Whether you need a custom enterprise web platform, native Android/iOS mobile application, LMS infrastructure, or
-                course guidance — our engineering and counseling teams are ready to assist.
-              </p>
-            </motion.div>
+                <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
+                  Whether you need a custom enterprise web platform, native Android/iOS mobile application, LMS infrastructure, or
+                  course guidance — our engineering and counseling teams are ready to assist.
+                </p>
+              </motion.div>
 
-            {/* Dynamic Metric Chips */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xs hover:border-orange-300 transition-all">
-                <div className="text-2xl font-black text-[#f97316]">65+</div>
-                <div className="text-[11px] font-semibold text-gray-500">Tech Programs</div>
-              </div>
-              <div className="p-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xs hover:border-orange-300 transition-all">
-                <div className="text-2xl font-black text-gray-900">4 Live</div>
-                <div className="text-[11px] font-semibold text-gray-500">Store Apps</div>
-              </div>
-              <div className="p-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xs hover:border-orange-300 transition-all">
-                <div className="text-2xl font-black text-[#f97316]">3 Hubs</div>
-                <div className="text-[11px] font-semibold text-gray-500">Hyderabad Offices</div>
-              </div>
-              <div className="p-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xs hover:border-orange-300 transition-all">
-                <div className="text-2xl font-black text-gray-900">&lt;24h</div>
-                <div className="text-[11px] font-semibold text-gray-500">Response SLA</div>
+              {/* Dynamic Metric Chips */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="p-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xs hover:border-orange-300 transition-all">
+                  <div className="text-2xl font-black text-[#f97316]">65+</div>
+                  <div className="text-[11px] font-semibold text-gray-500">Tech Programs</div>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xs hover:border-orange-300 transition-all">
+                  <div className="text-2xl font-black text-gray-900">4 Live</div>
+                  <div className="text-[11px] font-semibold text-gray-500">Store Apps</div>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xs hover:border-orange-300 transition-all">
+                  <div className="text-2xl font-black text-[#f97316]">3 Hubs</div>
+                  <div className="text-[11px] font-semibold text-gray-500">Hyderabad Offices</div>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xs hover:border-orange-300 transition-all">
+                  <div className="text-2xl font-black text-gray-900">&lt;24h</div>
+                  <div className="text-[11px] font-semibold text-gray-500">Response SLA</div>
+                </div>
               </div>
             </div>
 
-            {/* Direct Communication Channels */}
-            <div className="space-y-3 pt-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Direct Contact Channels</p>
-              <div className="grid sm:grid-cols-2 gap-3.5">
-                {CONTACT_DEPARTMENTS.map((dept) => {
-                  const DeptIcon = dept.icon;
-                  return (
-                    <div
-                      key={dept.id}
-                      className={`p-4 rounded-2xl bg-white border ${dept.borderClass} shadow-2xs transition-all space-y-3`}
-                    >
-                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-gray-100">
-                        <div className="min-w-0">
-                          <h2 className="text-sm font-black text-gray-900 truncate">{dept.title}</h2>
-                          <p className="text-[11px] text-gray-500 truncate">{dept.subtitle}</p>
-                        </div>
-                        <div
-                          className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${dept.badgeClass}`}
-                        >
-                          <DeptIcon className="w-4 h-4" />
-                        </div>
-                      </div>
-
-                      <div className="space-y-2">
-                        {dept.items.map((item, idx) => {
-                          const Icon = item.icon;
-                          return (
-                            <a
-                              key={idx}
-                              href={item.href}
-                              className="p-2 rounded-xl bg-gray-50/70 hover:bg-orange-50/80 border border-gray-100 hover:border-orange-200 transition-all flex items-center gap-2.5 group"
-                            >
-                              <div className="w-8 h-8 rounded-lg bg-white border border-gray-200/80 text-orange-600 flex items-center justify-center shrink-0 group-hover:bg-[#f97316] group-hover:text-white group-hover:border-[#f97316] transition-colors">
-                                <Icon className="w-4 h-4" />
-                              </div>
-                              <div className="min-w-0">
-                                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block leading-tight">
-                                  {item.label}
-                                </span>
-                                <span className="text-xs font-bold text-gray-900 group-hover:text-orange-600 transition-colors truncate block">
-                                  {item.value}
-                                </span>
-                              </div>
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                })}
+            {/* Social Channels & Business Hours Row */}
+            <div className="p-4 rounded-2xl bg-white border border-gray-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2 text-gray-600">
+                <Clock className="w-4 h-4 text-orange-500 shrink-0" />
+                <span>
+                  <strong className="text-gray-900">Mon – Sat:</strong> 11 AM – 8 PM IST
+                </span>
               </div>
-
-              {/* Social Channels Row */}
-              <div className="p-3.5 rounded-2xl bg-white border border-gray-200/80 flex items-center justify-between gap-3 text-xs">
-                <span className="font-bold text-gray-700">Official Social Handles:</span>
-                <div className="flex items-center gap-2">
-                  <a
-                    href={SOCIAL_LINKS.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-lg border border-gray-200 hover:border-pink-500 text-gray-800 font-semibold flex items-center gap-1.5 transition-all hover:text-pink-600"
-                  >
-                    <Instagram className="w-3.5 h-3.5 text-pink-600" />
-                    Instagram
-                  </a>
-                  <a
-                    href={SOCIAL_LINKS.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-lg border border-gray-200 hover:border-blue-600 text-gray-800 font-semibold flex items-center gap-1.5 transition-all hover:text-[#0A66C2]"
-                  >
-                    <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
-                    LinkedIn
-                  </a>
-                </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg border border-gray-200 hover:border-pink-500 text-gray-800 font-semibold flex items-center gap-1.5 transition-all hover:text-pink-600"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-pink-600" />
+                  Instagram
+                </a>
+                <a
+                  href={SOCIAL_LINKS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg border border-gray-200 hover:border-blue-600 text-gray-800 font-semibold flex items-center gap-1.5 transition-all hover:text-[#0A66C2]"
+                >
+                  <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
+                  LinkedIn
+                </a>
               </div>
             </div>
           </div>
 
           {/* RIGHT COLUMN: Elevated, Crisp Contact Card with Glowing Subtle Border */}
-          <div id="contact-form-card" className="lg:col-span-6">
-            <div className="relative rounded-3xl p-6 sm:p-8 bg-white border-2 border-orange-200 shadow-xl shadow-orange-500/5 transition-all">
+          <div id="contact-form-card" className="lg:col-span-6 h-full">
+            <div className="relative h-full rounded-3xl p-6 sm:p-8 bg-white border-2 border-orange-200 shadow-xl shadow-orange-500/5 transition-all flex flex-col justify-center">
               {/* Top Accent Ribbon */}
               <div className="absolute top-0 left-8 right-8 h-1 bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500 rounded-b-md" />
 
@@ -528,6 +483,89 @@ export default function ContactPageClient() {
                 </form>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* Full-Width Direct Contact Channels (Balanced 2-Box Grid) */}
+        <div className="mt-10 pt-8 border-t border-gray-100 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-gray-500">Direct Contact Channels</p>
+            <p className="text-xs text-gray-500">Reach the right department directly for faster resolution</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-5 items-stretch">
+            {CONTACT_DEPARTMENTS.map((dept) => {
+              const DeptIcon = dept.icon;
+              return (
+                <div
+                  key={dept.id}
+                  className={`p-5 rounded-3xl bg-white border ${dept.borderClass} shadow-2xs transition-all flex flex-col justify-between space-y-4`}
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-gray-100">
+                      <div className="min-w-0">
+                        <h2 className="text-base font-black text-gray-900 truncate">{dept.title}</h2>
+                        <p className="text-xs text-gray-500 truncate">{dept.subtitle}</p>
+                      </div>
+                      <div
+                        className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${dept.badgeClass}`}
+                      >
+                        <DeptIcon className="w-5 h-5" />
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-2.5">
+                      {dept.items.map((item, idx) => {
+                        const Icon = item.icon;
+                        return (
+                          <a
+                            key={idx}
+                            href={item.href}
+                            className="p-2.5 rounded-xl bg-gray-50/80 hover:bg-orange-50/80 border border-gray-100 hover:border-orange-200 transition-all flex items-center gap-2.5 group"
+                          >
+                            <div className="w-8 h-8 rounded-lg bg-white border border-gray-200/80 text-orange-600 flex items-center justify-center shrink-0 group-hover:bg-[#f97316] group-hover:text-white group-hover:border-[#f97316] transition-colors">
+                              <Icon className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block leading-tight">
+                                {item.label}
+                              </span>
+                              <span className="text-xs font-bold text-gray-900 group-hover:text-orange-600 transition-colors truncate block">
+                                {item.value}
+                              </span>
+                            </div>
+                          </a>
+                        );
+                      })}
+                      {dept.id === 'hr' && (
+                        <div className="p-2.5 rounded-xl bg-amber-50/60 border border-amber-100 flex items-center gap-2.5">
+                          <div className="w-8 h-8 rounded-lg bg-white border border-amber-200/80 text-amber-600 flex items-center justify-center shrink-0">
+                            <Clock className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <span className="text-[10px] font-bold text-amber-700/80 uppercase tracking-wider block leading-tight">
+                              HR Hours
+                            </span>
+                            <span className="text-xs font-bold text-gray-900 truncate block">
+                              Mon – Sat, 11 AM – 8 PM
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {dept.id === 'hr' && (
+                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2 text-xs text-gray-500">
+                      <span>For resumes, campus hiring, and HR verification inquiries</span>
+                      <a href="#offices" className="font-bold text-orange-600 hover:underline shrink-0">
+                        View Hubs →
+                      </a>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
