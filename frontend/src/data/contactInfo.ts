@@ -38,7 +38,7 @@ export const HR_TEAM: ContactDepartment = {
   title: 'HR Team',
   subtitle: 'Careers, Hiring & HR Support',
   phones: [
-    { display: '+91 7416700129', tel: '+917416700129', raw: '7416700129' },
+    { display: '+91 9281863010', tel: '+917416700129', raw: '7416700129' },
   ],
   emails: [
     { label: 'HR Info', address: 'info_hr@adyapan.com' },
